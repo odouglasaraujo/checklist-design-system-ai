@@ -1,12 +1,12 @@
 // Os links da ferramenta. No GitHub Actions, repo e site saem do próprio repositório.
 const [dono, nome] = (process.env.GITHUB_REPOSITORY || '').split('/');
 
-// Endereço do site fora do GitHub Actions. Serve para a imagem aparecer ao compartilhar. Domínio próprio: use a variável SITE.
-const endereco = 'https://odouglasaraujo.github.io/checklist-design-system-ai/';
+// Endereço do site oficial. Em uma cópia do projeto, o GitHub Actions usa a página de quem copiou. Serve para a imagem aparecer ao compartilhar. Domínio próprio: use a variável SITE.
+const endereco = 'https://checklist-design-system-ai.vercel.app/';
 
 export const config = {
   repo: dono ? `https://github.com/${dono}/${nome}` : 'https://github.com/odouglasaraujo/checklist-design-system-ai',
-  site: process.env.SITE || (dono ? `https://${dono.toLowerCase()}.github.io/${nome}/` : endereco),
+  site: process.env.SITE || (dono && dono !== 'odouglasaraujo' ? `https://${dono.toLowerCase()}.github.io/${nome}/` : endereco),
   // Página de quem assina, por exemplo o perfil no LinkedIn
   autor: 'https://www.linkedin.com/in/douglasp-araujo/',
   // E-mail de contato. Fica público na página. Vazio, o espaço de mensagem não aparece no site publicado.

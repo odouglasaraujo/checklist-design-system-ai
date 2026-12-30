@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://odouglasaraujo.github.io/checklist-design-system-ai/">
+  <a href="https://checklist-design-system-ai.vercel.app/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset=".github/imagens/abertura-escuro.png">
       <img src=".github/imagens/abertura-claro.png" width="860" alt="Página inicial do checklist: O checklist de design system para a era da IA.">
@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <a href="https://odouglasaraujo.github.io/checklist-design-system-ai/"><b>Abrir o checklist</b></a> ·
+  <a href="https://checklist-design-system-ai.vercel.app/"><b>Abrir o checklist</b></a> ·
   <a href="CONTRIBUTING.md">Contribuir</a> ·
   <a href="https://github.com/odouglasaraujo/checklist-design-system-ai/discussions">Conversar</a> ·
   <a href="README.en.md">English</a>
@@ -45,16 +45,16 @@
 
 ## Como usar
 
-**No navegador:** [abra o checklist](https://odouglasaraujo.github.io/checklist-design-system-ai/), comece pela Base e marque o que o seu sistema já tem.
+**No navegador:** [abra o checklist](https://checklist-design-system-ai.vercel.app/), comece pela Base e marque o que o seu sistema já tem.
 
 **Com o seu agente:** o mesmo conteúdo sai em texto.
 
 | Arquivo | Para quê |
 |---|---|
-| [`checklist.md`](https://odouglasaraujo.github.io/checklist-design-system-ai/checklist.md) | Ler todos os itens em markdown |
-| [`checklist.json`](https://odouglasaraujo.github.io/checklist-design-system-ai/checklist.json) | Usar os itens em outra ferramenta |
-| [`auditoria.md`](https://odouglasaraujo.github.io/checklist-design-system-ai/auditoria.md) | Pedir ao agente uma avaliação do seu projeto, só em leitura |
-| [`llms.txt`](https://odouglasaraujo.github.io/checklist-design-system-ai/llms.txt) | Mostrar ao agente onde está cada parte |
+| [`checklist.md`](https://checklist-design-system-ai.vercel.app/checklist.md) | Ler todos os itens em markdown |
+| [`checklist.json`](https://checklist-design-system-ai.vercel.app/checklist.json) | Usar os itens em outra ferramenta |
+| [`auditoria.md`](https://checklist-design-system-ai.vercel.app/auditoria.md) | Pedir ao agente uma avaliação do seu projeto, só em leitura |
+| [`llms.txt`](https://checklist-design-system-ai.vercel.app/llms.txt) | Mostrar ao agente onde está cada parte |
 
 **No seu computador:** precisa do [Node](https://nodejs.org) 22 ou mais novo. Montar o site não instala nada.
 

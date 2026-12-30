@@ -12,7 +12,7 @@ An open, educational checklist for building design systems that both people and 
 - **Agent audit:** copy the prompt, run it read-only on your project and confirm what it found.
 - **No account, no tracking:** progress stays in your browser.
 
-[Open the checklist](https://odouglasaraujo.github.io/checklist-design-system-ai/). The content is in Brazilian Portuguese for now, and the plain files work well with an agent: [markdown](https://odouglasaraujo.github.io/checklist-design-system-ai/checklist.md) and [JSON](https://odouglasaraujo.github.io/checklist-design-system-ai/checklist.json).
+[Open the checklist](https://checklist-design-system-ai.vercel.app/). The content is in Brazilian Portuguese for now, and the plain files work well with an agent: [markdown](https://checklist-design-system-ai.vercel.app/checklist.md) and [JSON](https://checklist-design-system-ai.vercel.app/checklist.json).
 
 ## Contributing
 

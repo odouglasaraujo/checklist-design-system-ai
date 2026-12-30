@@ -24,6 +24,7 @@
 !/montar.mjs
 !/package.json
 !/package-lock.json
+!/vercel.json
 
 # Daqui para baixo vale em qualquer pasta, inclusive nas liberadas.
 

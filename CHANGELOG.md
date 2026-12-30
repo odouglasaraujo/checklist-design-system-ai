@@ -11,3 +11,4 @@ Primeira versão pública.
 - Auditoria com agente, em que a pessoa confirma cada sugestão.
 - O mesmo conteúdo em `checklist.md`, `checklist.json`, `auditoria.md` e `llms.txt`.
 - Tema claro e escuro, uso por teclado e leitura sem JavaScript.
+- Site publicado em https://checklist-design-system-ai.vercel.app/
