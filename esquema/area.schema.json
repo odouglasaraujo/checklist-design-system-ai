@@ -1,0 +1,302 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://checklist-design-system-ai.vercel.app/esquema/area.schema.json",
+  "title": "Área do checklist",
+  "description": "Formato dos arquivos em conteudo/areas/.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "nome",
+    "chamada",
+    "texto",
+    "fontes",
+    "aula",
+    "cena",
+    "licoes",
+    "itens"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      "description": "Igual ao nome do arquivo."
+    },
+    "nome": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Nome da área."
+    },
+    "chamada": {
+      "type": "string",
+      "minLength": 1,
+      "description": "A ideia da área em uma linha."
+    },
+    "texto": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Por que a área existe."
+    },
+    "fontes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+        "description": "Chave de uma fonte em conteudo/checklist.json."
+      },
+      "description": "Leituras que sustentam a área."
+    },
+    "aula": {
+      "type": "string",
+      "minLength": 1,
+      "description": "O conceito, para quem nunca ouviu falar."
+    },
+    "cena": {
+      "type": "object",
+      "description": "O mesmo pedido, com e sem contexto.",
+      "additionalProperties": false,
+      "required": [
+        "pedido",
+        "semContexto",
+        "comContexto"
+      ],
+      "properties": {
+        "pedido": {
+          "type": "string",
+          "minLength": 1,
+          "description": "O pedido feito ao agente."
+        },
+        "semContexto": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "encontra",
+            "faz"
+          ],
+          "properties": {
+            "encontra": {
+              "type": "string",
+              "minLength": 1,
+              "description": "O que o agente encontra."
+            },
+            "faz": {
+              "type": "string",
+              "minLength": 1,
+              "description": "O que ele faz com isso."
+            }
+          }
+        },
+        "comContexto": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "encontra",
+            "faz"
+          ],
+          "properties": {
+            "encontra": {
+              "type": "string",
+              "minLength": 1,
+              "description": "O que o agente encontra."
+            },
+            "faz": {
+              "type": "string",
+              "minLength": 1,
+              "description": "O que ele faz com isso."
+            }
+          }
+        }
+      }
+    },
+    "licoes": {
+      "type": "object",
+      "description": "Uma lição por nível.",
+      "additionalProperties": false,
+      "required": [
+        "base",
+        "escala",
+        "autonomia"
+      ],
+      "properties": {
+        "base": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "titulo",
+            "texto"
+          ],
+          "properties": {
+            "titulo": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Título da lição."
+            },
+            "texto": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Explicação curta."
+            }
+          }
+        },
+        "escala": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "titulo",
+            "texto"
+          ],
+          "properties": {
+            "titulo": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Título da lição."
+            },
+            "texto": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Explicação curta."
+            }
+          }
+        },
+        "autonomia": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "titulo",
+            "texto"
+          ],
+          "properties": {
+            "titulo": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Título da lição."
+            },
+            "texto": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Explicação curta."
+            }
+          }
+        }
+      }
+    },
+    "itens": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "description": "Três de Base, três de Escala e dois de Autonomia, nessa ordem.",
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    }
+  },
+  "$defs": {
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "nivel",
+        "conducao",
+        "titulo",
+        "texto",
+        "semIsso",
+        "pronto",
+        "prova",
+        "exemplo"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+          "description": "Não muda depois de publicado: o progresso de quem usa depende dele."
+        },
+        "nivel": {
+          "enum": [
+            "base",
+            "escala",
+            "autonomia"
+          ],
+          "description": "Base vem primeiro, depois Escala, depois Autonomia. Um nível prepara o outro."
+        },
+        "conducao": {
+          "enum": [
+            "pessoa",
+            "agente-prepara",
+            "agente-executa"
+          ],
+          "description": "Quem conduz. Em todos os casos, uma pessoa responde."
+        },
+        "titulo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "O que precisa existir, em poucas palavras."
+        },
+        "texto": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Explica o item."
+        },
+        "semIsso": {
+          "type": "string",
+          "minLength": 1,
+          "description": "O que acontece quando ele falta."
+        },
+        "pronto": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Critério que dá para responder com sim ou não."
+        },
+        "prova": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Onde costuma ficar a prova. O nome do arquivo pode ser outro."
+        },
+        "exemplo": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Como ficaria no Folha, um clube de livros fictício."
+        },
+        "referencia": {
+          "type": "object",
+          "description": "Página pública que mostra o item bem resolvido. Sem uma boa, deixe de fora.",
+          "additionalProperties": false,
+          "required": [
+            "sistema",
+            "titulo",
+            "url",
+            "olhe"
+          ],
+          "properties": {
+            "sistema": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Quem publicou."
+            },
+            "titulo": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Título da página."
+            },
+            "url": {
+              "type": "string",
+              "pattern": "^https://[^\\s]+$",
+              "description": "Endereço público, sempre https."
+            },
+            "olhe": {
+              "type": "string",
+              "minLength": 1,
+              "description": "O que observar nela, inclusive o que falta."
+            }
+          }
+        }
+      }
+    }
+  }
+}

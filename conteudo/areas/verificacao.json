@@ -1,0 +1,178 @@
+{
+  "$schema": "../../esquema/area.schema.json",
+  "id": "verificacao",
+  "nome": "Verificação",
+  "chamada": "Prova antes de confiança",
+  "texto": "O agente diz que terminou com a mesma segurança quando acerta e quando erra. A conferência precisa vir do sistema.",
+  "fontes": [
+    "guia",
+    "sanity",
+    "storybook",
+    "wcag",
+    "smashing"
+  ],
+  "aula": "O texto do agente soa seguro mesmo quando está errado. Verificar é trocar a impressão por prova: uma regra que falha, uma imagem que compara, um teste que se repete. O que a máquina consegue medir sai da revisão humana, e sobra tempo para julgar o resto.",
+  "cena": {
+    "pedido": "Ajuste a página de pagamento.",
+    "semContexto": {
+      "encontra": "Nenhuma conferência no projeto.",
+      "faz": "Avisa que terminou, com uma cor digitada à mão."
+    },
+    "comContexto": {
+      "encontra": "Um comando que acusa valor solto e mostra a linha.",
+      "faz": "Lê o erro, troca pelo token e confere de novo."
+    }
+  },
+  "licoes": {
+    "base": {
+      "titulo": "O que a máquina pode barrar",
+      "texto": "Lint é uma conferência automática que lê o código e acusa o que foge da regra. Comece pelo que é claro: valor solto, importação errada, contraste. A mensagem de erro também ensina. Se ela disser qual token usar, o agente corrige sozinho."
+    },
+    "escala": {
+      "titulo": "O que precisa de comparação",
+      "texto": "Parte da qualidade só aparece ao comparar: a tela de antes com a de agora, a resposta de hoje com a de ontem. Como o agente varia, um acerto isolado prova pouco. Repita o mesmo pedido e conte quantas vezes ele acerta."
+    },
+    "autonomia": {
+      "titulo": "Conferir sem depender de alguém",
+      "texto": "Trocar o modelo ou mudar uma instrução altera o resultado, mesmo com o sistema igual. Refazer a avaliação a cada mudança mostra isso cedo. E a correção automática precisa de dois limites: mexer só no que a própria mudança quebrou e parar depois de algumas tentativas, com uma pessoa do outro lado."
+    }
+  },
+  "itens": [
+    {
+      "id": "lint",
+      "nivel": "base",
+      "conducao": "agente-executa",
+      "titulo": "Regra que falha sozinha",
+      "texto": "Valor solto, componente paralelo e importação errada são barrados por conferência automática.",
+      "semIsso": "A regra depende de alguém lembrar dela na revisão.",
+      "pronto": "As regras obrigatórias que dá para medir falham antes da entrega.",
+      "prova": "regras de lint",
+      "exemplo": "Cor digitada à mão e botão fora do sistema não passam. A mensagem diz qual peça usar.",
+      "referencia": {
+        "sistema": "Primer",
+        "titulo": "Configuração de Stylelint do Primer",
+        "url": "https://github.com/primer/stylelint-config/blob/main/README.md",
+        "olhe": "Repare nas regras que cobram variáveis de cor, espaçamento e tipografia no lugar de valores soltos."
+      }
+    },
+    {
+      "id": "acesso-auto",
+      "nivel": "base",
+      "conducao": "agente-prepara",
+      "titulo": "Acessibilidade em duas etapas",
+      "texto": "Teste automático em cada mudança e verificação humana com teclado e leitor de tela nos fluxos principais.",
+      "semIsso": "O teste automático passa, e a pessoa não consegue concluir a tarefa.",
+      "pronto": "As duas etapas têm registro, com data e responsável.",
+      "prova": "relatorio-acessibilidade.md",
+      "exemplo": "O teste automático roda sempre. Uma pessoa percorre os cinco fluxos principais a cada trimestre.",
+      "referencia": {
+        "sistema": "GOV.UK Design System",
+        "titulo": "Estratégia de acessibilidade",
+        "url": "https://design-system.service.gov.uk/accessibility/accessibility-strategy/#testing-accessibility-concerns",
+        "olhe": "Veja a combinação de teste automático e manual, com o alerta sobre o limite da automação."
+      }
+    },
+    {
+      "id": "comando",
+      "nivel": "base",
+      "conducao": "agente-executa",
+      "titulo": "Um comando para conferir",
+      "texto": "O agente roda uma linha e recebe o que está errado, onde e como corrigir.",
+      "semIsso": "Ele termina sem saber que quebrou algo.",
+      "pronto": "Um único comando roda tudo e devolve erro com arquivo, linha e sugestão.",
+      "prova": "npm run conferir",
+      "exemplo": "Ele roda uma conferência única e só entrega sem erros. Se sobrar um, explica qual e por quê.",
+      "referencia": {
+        "sistema": "Storybook",
+        "titulo": "Um comando de teste para agentes",
+        "url": "https://storybook.js.org/tutorials/ai-ready-design-systems/universal/en/develop-with-agents/#a-token-efficient-test-command",
+        "olhe": "Uma linha testa comportamento e acessibilidade só do que a mudança afeta, e devolve um resumo curto do que falhou."
+      }
+    },
+    {
+      "id": "visual",
+      "nivel": "escala",
+      "conducao": "agente-executa",
+      "titulo": "Comparação visual",
+      "texto": "Imagens de referência por componente, tema e largura mostram o que mudou.",
+      "semIsso": "O código passa em tudo e o layout sai do lugar.",
+      "pronto": "Toda mudança em componente gera comparação, e uma pessoa aprova.",
+      "prova": "capturas de referência",
+      "exemplo": "Comparamos imagens antes e depois em três larguras e dois temas. Uma pessoa aprova a diferença.",
+      "referencia": {
+        "sistema": "Storybook",
+        "titulo": "Testes visuais",
+        "url": "https://storybook.js.org/docs/writing-tests/visual-testing",
+        "olhe": "Note como cada exemplo vira uma captura comparada com a última versão aprovada."
+      }
+    },
+    {
+      "id": "avaliacoes",
+      "nivel": "escala",
+      "conducao": "agente-prepara",
+      "titulo": "Avaliação com agentes",
+      "texto": "Um conjunto fixo de pedidos reais, repetido várias vezes, mede se o agente usa o sistema.",
+      "semIsso": "Uma demonstração boa vira prova, e a variação fica escondida.",
+      "pronto": "Há pelo menos dez pedidos, cada um repetido, com critério de acerto escrito.",
+      "prova": "avaliacoes/*.json",
+      "exemplo": "Doze pedidos reais, cinco vezes cada. Acerto é usar as peças certas, com a voz certa, sem inventar.",
+      "referencia": {
+        "sistema": "Sanity UI",
+        "titulo": "Como os agentes usam o sistema",
+        "url": "https://www.sanity.io/engineering/design-system-evals",
+        "olhe": "Veja nas tabelas os pedidos repetidos várias vezes, comparando acerto, correções e custo."
+      }
+    },
+    {
+      "id": "perguntas",
+      "nivel": "escala",
+      "conducao": "agente-executa",
+      "titulo": "Teste da documentação",
+      "texto": "Perguntas com uma resposta certa, feitas ao agente só com a documentação em mãos.",
+      "semIsso": "A página parece completa para quem já sabe a resposta.",
+      "pronto": "O agente acerta propriedade, token, tecla e alternativa sem abrir o código.",
+      "prova": "perguntas.json",
+      "exemplo": "Qual token usar em erro? Que tecla fecha o diálogo? O agente responde só com a documentação.",
+      "referencia": {
+        "sistema": "Fluent UI",
+        "titulo": "Teste dos guias de migração",
+        "url": "https://github.com/microsoft/fluentui/blob/HEAD/.github/skills/verify-v8-v9-migration-docs/SKILL.md",
+        "olhe": "O agente recebe só o guia, e um gabarito oculto separa falha do documento de erro do agente."
+      }
+    },
+    {
+      "id": "regressao",
+      "nivel": "autonomia",
+      "conducao": "agente-executa",
+      "titulo": "Medição a cada versão",
+      "texto": "A avaliação roda quando muda o sistema, a instrução ou o modelo.",
+      "semIsso": "O modelo é trocado e a qualidade cai sem ninguém ligar as duas coisas.",
+      "pronto": "Os resultados têm histórico e um limite que impede a publicação.",
+      "prova": "historico-avaliacoes.json",
+      "exemplo": "Antes de trocar o modelo, repetimos os doze pedidos. Abaixo de dez acertos, a troca não acontece.",
+      "referencia": {
+        "sistema": "Sanity UI",
+        "titulo": "Ciclo de teste a cada mudança",
+        "url": "https://www.sanity.io/engineering/design-system-evals#:~:text=The%20docs%20flywheel",
+        "olhe": "Repare que os testes rodam de novo a cada componente, mudança de API ou de documentação."
+      }
+    },
+    {
+      "id": "autocorrecao",
+      "nivel": "autonomia",
+      "conducao": "agente-executa",
+      "titulo": "Correção com limite",
+      "texto": "O agente lê o erro, corrige só o que a própria mudança quebrou e confere de novo, com número máximo de tentativas.",
+      "semIsso": "Ele insiste, muda o que não devia e gasta sem avançar.",
+      "pronto": "Existe limite de tentativas. Ao atingir, o agente chama uma pessoa e relata o que já estava quebrado.",
+      "prova": "limites.json",
+      "exemplo": "O agente conserta o que a mudança dele quebrou, em até três tentativas. Depois para, mostra o erro e chama o dono do componente.",
+      "referencia": {
+        "sistema": "Storybook",
+        "titulo": "Ciclo de teste e correção",
+        "url": "https://storybook.js.org/tutorials/ai-ready-design-systems/universal/en/develop-with-agents/#the-self-healing-loop",
+        "olhe": "O agente corrige só os erros da própria mudança. A página não define um limite de tentativas: essa parte é com você."
+      }
+    }
+  ]
+}

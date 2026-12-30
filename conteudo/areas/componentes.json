@@ -1,0 +1,178 @@
+{
+  "$schema": "../../esquema/area.schema.json",
+  "id": "componentes",
+  "nome": "Componentes",
+  "chamada": "Contrato antes de aparência",
+  "texto": "O agente precisa saber o que o componente aceita, o que ele proíbe e o que ele já resolve. Isso cabe num contrato que máquina lê e pessoa entende.",
+  "fontes": [
+    "guia",
+    "cem",
+    "apg",
+    "storybook",
+    "cloudscape"
+  ],
+  "aula": "Um componente bem documentado responde a três perguntas: o que ele aceita, quando usar e quando trocar por outro. A primeira o código responde. As outras duas dependem de alguém escrever, e são elas que evitam a tela certa com a peça errada.",
+  "cena": {
+    "pedido": "Avise que o endereço foi salvo.",
+    "semContexto": {
+      "encontra": "Componentes: Diálogo, Mensagem.",
+      "faz": "Abre um diálogo e obriga a pessoa a fechar."
+    },
+    "comContexto": {
+      "encontra": "Diálogo só quando é preciso decidir. Para confirmar, use Mensagem.",
+      "faz": "Mostra a mensagem, e a pessoa segue o que estava fazendo."
+    }
+  },
+  "licoes": {
+    "base": {
+      "titulo": "O contrato de cada peça",
+      "texto": "Contrato é o combinado entre quem fez o componente e quem usa: propriedades, situações de uso e estados. Comece por quando usar cada um. Em 650 execuções de agentes medidas pelo Storybook, com o próprio produto, essa foi a documentação de maior impacto. Só com a lista de propriedades, o agente usou mais o sistema e escolheu pior."
+    },
+    "escala": {
+      "titulo": "Uma peça, a mesma em todo lugar",
+      "texto": "O componente vive no arquivo de design, no código e na documentação. Se cada lugar conta uma versão, o agente recria o que já existe. Aqui você liga os três e escreve o que não pode ser combinado, inclusive para quem navega por teclado."
+    },
+    "autonomia": {
+      "titulo": "O que fazer quando a peça não serve",
+      "texto": "A falta de um componente é o momento em que o sistema mais se desfaz. Diga até onde cada peça pode ser personalizada e qual é o caminho quando nada serve. Parar e propor custa menos que manter uma versão paralela."
+    }
+  },
+  "itens": [
+    {
+      "id": "api",
+      "nivel": "base",
+      "conducao": "agente-executa",
+      "titulo": "Propriedades geradas do código",
+      "texto": "Nome, tipo, valores aceitos e padrão de cada propriedade, extraídos do código e publicados como texto.",
+      "semIsso": "O agente inventa uma propriedade plausível, e o erro só aparece ao rodar.",
+      "pronto": "A API de todos os componentes sai do código, sem edição à mão.",
+      "prova": "componentes/*.json",
+      "exemplo": "A página do botão sai do código a cada versão, com as quatro opções, os valores aceitos e o padrão.",
+      "referencia": {
+        "sistema": "Cloudscape",
+        "titulo": "API do botão em texto",
+        "url": "https://cloudscape.design/components/button/index.html.json",
+        "olhe": "Cada propriedade traz nome, tipo, valores aceitos e descrição, tudo em um arquivo que o agente lê inteiro."
+      }
+    },
+    {
+      "id": "quando",
+      "nivel": "base",
+      "conducao": "pessoa",
+      "titulo": "Quando usar e quando trocar",
+      "texto": "O problema que o componente resolve e qual outro escolher quando o caso muda.",
+      "semIsso": "O agente escolhe pelo nome, e todo aviso vira modal.",
+      "pronto": "Cada componente cita pelo menos uma alternativa e o critério de troca.",
+      "prova": "botao.md · quando usar",
+      "exemplo": "Diálogo só quando a pessoa precisa decidir antes de seguir. Para avisar que deu certo, use a mensagem no topo.",
+      "referencia": {
+        "sistema": "Cloudscape",
+        "titulo": "Mensagens de erro",
+        "url": "https://cloudscape.design/patterns/general/errors/error-messages/",
+        "olhe": "A tabela de critérios separa campo, alerta e flashbar pelo contexto, então a escolha não é pelo nome."
+      }
+    },
+    {
+      "id": "estados",
+      "nivel": "base",
+      "conducao": "agente-prepara",
+      "titulo": "Estados completos",
+      "texto": "Foco, carregando, vazio, erro, desabilitado e conteúdo longo existem e estão documentados.",
+      "semIsso": "O agente entrega o caminho feliz e improvisa o resto.",
+      "pronto": "Cada componente tem a lista de estados, com um exemplo que roda.",
+      "prova": "botao.stories",
+      "exemplo": "A lista de livros tem carregando, vazia, com erro e com título longo. Vazia, ela sugere três livros.",
+      "referencia": {
+        "sistema": "Carbon",
+        "titulo": "Campo de texto: diretrizes",
+        "url": "https://www.carbondesignsystem.com/building-blocks/core/components/text-input/guidelines",
+        "olhe": "A tabela de estados diz quando usar cada um e separa desabilitado de somente leitura."
+      }
+    },
+    {
+      "id": "combinacoes",
+      "nivel": "escala",
+      "conducao": "agente-prepara",
+      "titulo": "Combinações inválidas",
+      "texto": "O que não pode ser usado junto, declarado no tipo quando possível e no texto quando não.",
+      "semIsso": "Cada propriedade está certa, e a soma delas não faz sentido.",
+      "pronto": "As combinações proibidas falham no tipo ou na conferência.",
+      "prova": "tipos e regras de lint",
+      "exemplo": "Proibido: botão de destaque para apagar, e dois botões de destaque no mesmo cartão.",
+      "referencia": {
+        "sistema": "Carbon",
+        "titulo": "Botão: diretrizes",
+        "url": "https://www.carbondesignsystem.com/building-blocks/core/components/button/guidelines",
+        "olhe": "Nos grupos de botões, veja as proibições explícitas, como não juntar dois botões de alta ênfase."
+      }
+    },
+    {
+      "id": "teclado",
+      "nivel": "escala",
+      "conducao": "agente-prepara",
+      "titulo": "Comportamento acessível por escrito",
+      "texto": "Teclas, ordem de foco, nome acessível e anúncios, ditos um a um, com a divisão entre o que o componente cuida e o que o time cuida.",
+      "semIsso": "\"Acessível por teclado\" não diz ao agente qual tecla fecha o quê.",
+      "pronto": "Cada componente interativo tem tabela de teclas e lista de responsabilidades.",
+      "prova": "botao.md · teclado",
+      "exemplo": "No diálogo, Esc fecha, Tab circula dentro dele e o foco volta ao botão de origem. O time escreve o título.",
+      "referencia": {
+        "sistema": "WAI-ARIA APG",
+        "titulo": "Padrão de diálogo modal",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
+        "olhe": "Veja tecla por tecla o que acontece com Tab, Shift + Tab e Escape, e para onde vai o foco."
+      }
+    },
+    {
+      "id": "par-design-codigo",
+      "nivel": "escala",
+      "conducao": "agente-prepara",
+      "titulo": "Mesmo componente no design e no código",
+      "texto": "Nome, variantes e propriedades iguais nos dois lados, com a ligação entre eles registrada.",
+      "semIsso": "O agente lê o arquivo de design e recria do zero um componente que já existe.",
+      "pronto": "Os componentes mais usados têm ligação direta entre design e código.",
+      "prova": "mapa-design-codigo.json",
+      "exemplo": "O botão tem o mesmo nome e as mesmas variantes nos dois lados. A ligação cobre os vinte componentes mais usados.",
+      "referencia": {
+        "sistema": "Primer",
+        "titulo": "Botão ligado do Figma ao código",
+        "url": "https://github.com/primer/react/blob/main/packages/react/src/Button/Button.figma.tsx",
+        "olhe": "O arquivo liga o botão do Figma ao de React e traduz cada variante, como secondary virando default."
+      }
+    },
+    {
+      "id": "partes",
+      "nivel": "autonomia",
+      "conducao": "pessoa",
+      "titulo": "Partes e encaixes declarados",
+      "texto": "O que cada espaço interno aceita, o que é fixo e até onde dá para personalizar.",
+      "semIsso": "O agente sobrescreve estilo para resolver o que um encaixe já resolvia.",
+      "pronto": "Cada componente composto lista partes, conteúdo aceito e limites.",
+      "prova": "cartao.json · partes",
+      "exemplo": "O cartão de livro aceita capa, título e uma ação. A ordem é fixa. Preço nunca entra no título.",
+      "referencia": {
+        "sistema": "shadcn/ui",
+        "titulo": "Card e sua composição",
+        "url": "https://ui.shadcn.com/docs/components/base/card",
+        "olhe": "A árvore em Composition mostra quais partes existem e onde cada uma se encaixa dentro do card."
+      }
+    },
+    {
+      "id": "falta",
+      "nivel": "autonomia",
+      "conducao": "pessoa",
+      "titulo": "Saída para o que não existe",
+      "texto": "O que o agente faz quando nenhum componente serve: procura, relata o que procurou, propõe e espera.",
+      "semIsso": "A lacuna vira um componente paralelo que ninguém aprovou.",
+      "pronto": "Há um caminho escrito para lacuna, e o agente para antes de criar.",
+      "prova": "lacunas.md",
+      "exemplo": "Procure no índice, diga o que procurou, proponha uma saída com peças existentes e espere resposta.",
+      "referencia": {
+        "sistema": "GOV.UK Design System",
+        "titulo": "Propor componente ou padrão",
+        "url": "https://design-system.service.gov.uk/community/propose-a-component-or-pattern/",
+        "olhe": "Antes de criar, o caminho pede procurar quem já sugeriu e abrir a proposta com evidência de necessidade."
+      }
+    }
+  ]
+}

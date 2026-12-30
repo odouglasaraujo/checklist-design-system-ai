@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://checklist-design-system-ai.vercel.app/esquema/base.schema.json",
+  "title": "Base do checklist",
+  "description": "Formato de conteudo/checklist.json: o que vale para todas as áreas.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "versao",
+    "chamada",
+    "premissa",
+    "niveis",
+    "conducao",
+    "areas",
+    "fontes",
+    "vocabulario"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "versao": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+$",
+      "description": "Versão do conteúdo."
+    },
+    "chamada": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Título da página."
+    },
+    "premissa": {
+      "type": "string",
+      "minLength": 1,
+      "description": "A ideia central."
+    },
+    "niveis": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "nome",
+          "frase"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "base",
+              "escala",
+              "autonomia"
+            ],
+            "description": "Base vem primeiro, depois Escala, depois Autonomia. Um nível prepara o outro."
+          },
+          "nome": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Nome do nível."
+          },
+          "frase": {
+            "type": "string",
+            "minLength": 1,
+            "description": "O que muda quando ele está pronto."
+          }
+        }
+      }
+    },
+    "conducao": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pessoa",
+        "agente-prepara",
+        "agente-executa"
+      ],
+      "properties": {
+        "pessoa": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Texto exibido."
+        },
+        "agente-prepara": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Texto exibido."
+        },
+        "agente-executa": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Texto exibido."
+        }
+      }
+    },
+    "areas": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+        "description": "Nome de um arquivo em conteudo/areas/."
+      },
+      "description": "Ordem das áreas no site."
+    },
+    "fontes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "nome",
+          "url"
+        ],
+        "properties": {
+          "nome": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Nome da fonte."
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://[^\\s]+$",
+            "description": "Endereço público, sempre https."
+          }
+        }
+      },
+      "description": "Leituras citadas pelas áreas."
+    },
+    "vocabulario": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "termo",
+          "significado"
+        ],
+        "properties": {
+          "termo": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Palavra."
+          },
+          "significado": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Explicação simples."
+          }
+        }
+      }
+    }
+  }
+}

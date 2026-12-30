@@ -1,0 +1,158 @@
+{
+  "$schema": "../esquema/base.schema.json",
+  "versao": "1.4",
+  "chamada": "O checklist de design system para a era da IA.",
+  "premissa": "O que não está escrito, o agente inventa.",
+  "niveis": [
+    {
+      "id": "base",
+      "nome": "Base",
+      "frase": "Um agente consegue ler o sistema sem adivinhar."
+    },
+    {
+      "id": "escala",
+      "nome": "Escala",
+      "frase": "Vários times e agentes chegam ao mesmo resultado."
+    },
+    {
+      "id": "autonomia",
+      "nome": "Autonomia",
+      "frase": "O agente propõe e mantém, com limite e supervisão."
+    }
+  ],
+  "conducao": {
+    "pessoa": "Pessoa decide",
+    "agente-prepara": "Agente prepara, pessoa decide",
+    "agente-executa": "Agente executa, pessoa confere"
+  },
+  "areas": [
+    "intencao",
+    "fundamentos",
+    "componentes",
+    "padroes",
+    "contexto",
+    "verificacao",
+    "governanca",
+    "evolucao"
+  ],
+  "fontes": {
+    "dtcg": {
+      "nome": "Design Tokens: formato 2025.10",
+      "url": "https://www.w3.org/community/reports/design-tokens/CG-FINAL-format-20251028/"
+    },
+    "resolver": {
+      "nome": "Design Tokens: temas e contextos",
+      "url": "https://www.w3.org/community/reports/design-tokens/CG-FINAL-resolver-20251028/"
+    },
+    "material": {
+      "nome": "Material Design: tokens",
+      "url": "https://m3.material.io/foundations/design-tokens/overview"
+    },
+    "agents": {
+      "nome": "AGENTS.md",
+      "url": "https://agents.md"
+    },
+    "mcp": {
+      "nome": "Especificação do MCP",
+      "url": "https://modelcontextprotocol.io/specification/latest"
+    },
+    "llms": {
+      "nome": "llms.txt",
+      "url": "https://llmstxt.org"
+    },
+    "cloudscape": {
+      "nome": "Cloudscape: arquivos para LLM",
+      "url": "https://cloudscape.design/gen-ai/ai-tools/llms-txt-files/"
+    },
+    "carbon": {
+      "nome": "Carbon MCP",
+      "url": "https://carbondesignsystem.com/developing/carbon-mcp/overview/"
+    },
+    "figma": {
+      "nome": "Figma: design systems e MCP",
+      "url": "https://www.figma.com/blog/design-systems-ai-mcp/"
+    },
+    "storybook": {
+      "nome": "Storybook MCP",
+      "url": "https://storybook.js.org/blog/storybook-mcp-for-react/"
+    },
+    "guia": {
+      "nome": "Storybook: guia para design systems e IA",
+      "url": "https://storybook.js.org/tutorials/ai-ready-design-systems/"
+    },
+    "dsds": {
+      "nome": "DSDS: formato aberto de documentação, em rascunho",
+      "url": "https://designsystemdocspec.org/"
+    },
+    "viraui": {
+      "nome": "ViraUI: documentação dentro do pacote",
+      "url": "https://cdn.jsdelivr.net/npm/@viraui/react@2026.21.0/dist/specs/PROTOCOL.md"
+    },
+    "cem": {
+      "nome": "Custom Elements Manifest",
+      "url": "https://custom-elements-manifest.open-wc.org/"
+    },
+    "apg": {
+      "nome": "WAI-ARIA: padrões de componentes",
+      "url": "https://www.w3.org/WAI/ARIA/apg/"
+    },
+    "wcag": {
+      "nome": "WCAG 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/"
+    },
+    "adr": {
+      "nome": "Registros de decisão (ADR)",
+      "url": "https://adr.github.io"
+    },
+    "sanity": {
+      "nome": "Sanity: avaliação com agentes",
+      "url": "https://sanity.io/engineering/design-system-evals"
+    },
+    "atlassian": {
+      "nome": "Atlassian: contexto em arquivo e sob demanda",
+      "url": "https://www.atlassian.com/blog/how-we-build/atlassians-design-md-is-here-what-we-learned-testing-portable-design-context-in-practice"
+    },
+    "smashing": {
+      "nome": "Smashing: documentação pronta para IA",
+      "url": "https://smashingmagazine.com/2026/12/how-make-design-system-documentation-ai-ready/"
+    },
+    "bill": {
+      "nome": "BILL: um sistema para pessoas e agentes",
+      "url": "https://www.bill.com/engineering/how-we-made-our-design-system-bilingual"
+    },
+    "headway": {
+      "nome": "Headway: cinco níveis",
+      "url": "https://www.headway.io/blog/the-5-levels-of-an-ai-ready-design-system"
+    },
+    "owasp": {
+      "nome": "OWASP: riscos em aplicações com LLM",
+      "url": "https://genai.owasp.org/llm-top-10/"
+    }
+  },
+  "vocabulario": [
+    {
+      "termo": "Agente",
+      "significado": "Programa de IA que lê arquivos, toma passos e produz algo, como código, texto ou tela."
+    },
+    {
+      "termo": "Design context",
+      "significado": "O que o time sabe e o agente não: motivo, limite, pessoa e negócio por trás de cada decisão."
+    },
+    {
+      "termo": "Token",
+      "significado": "Uma decisão de design com nome, como texto-erro. Em conversa sobre custo de IA, token é o pedaço de texto que o modelo lê e cobra."
+    },
+    {
+      "termo": "Markdown",
+      "significado": "Texto simples com marcação leve. Gente lê sem esforço, e agente também."
+    },
+    {
+      "termo": "MCP",
+      "significado": "Protocolo aberto que permite ao agente consultar ferramentas e documentos, como o seu design system."
+    },
+    {
+      "termo": "Lint",
+      "significado": "Conferência automática que acusa no código o que foge das regras."
+    }
+  ]
+}

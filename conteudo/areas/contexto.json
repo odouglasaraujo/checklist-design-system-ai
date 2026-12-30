@@ -1,0 +1,175 @@
+{
+  "$schema": "../../esquema/area.schema.json",
+  "id": "contexto",
+  "nome": "Contexto",
+  "chamada": "A informação certa, na hora do pedido",
+  "texto": "Documentar é metade. A outra metade é fazer a parte certa chegar ao agente quando ele precisa, sem encher a janela com o resto.",
+  "fontes": [
+    "agents",
+    "mcp",
+    "llms",
+    "dsds",
+    "viraui",
+    "carbon",
+    "atlassian",
+    "figma"
+  ],
+  "aula": "Contexto é tudo que o agente tem à vista na hora de responder. O espaço é limitado e disputado: cada página desnecessária tira atenção da que importa. Por isso um bom design system se deixa encontrar em partes, a partir de uma entrada curta.",
+  "cena": {
+    "pedido": "Crie um cartão de livro.",
+    "semContexto": {
+      "encontra": "Um manual de 200 páginas.",
+      "faz": "Lê o começo e desenha um cartão novo."
+    },
+    "comContexto": {
+      "encontra": "Um índice, com o cartão de livro e o endereço da ficha.",
+      "faz": "Abre uma ficha só e usa o cartão que já existe."
+    }
+  },
+  "licoes": {
+    "base": {
+      "titulo": "Uma entrada e um mapa",
+      "texto": "O agente começa cada conversa sem lembrar da anterior. Um arquivo de instruções na raiz do projeto funciona como o primeiro dia de alguém no time: o que é isto, onde estão as coisas, o que nunca fazer. O índice faz o resto: mostra o que existe, onde está e o que depende do quê."
+    },
+    "escala": {
+      "titulo": "A parte certa, na hora certa",
+      "texto": "Mandar o manual inteiro parece seguro e atrapalha. Prefira a consulta: o agente procura o componente e recebe só aquela ficha, curta e com um assunto só. Um servidor MCP é um jeito de oferecer essa consulta. Uma pasta de arquivos em markdown também é. Se ela viaja dentro do pacote, a versão lida é a mesma que está instalada."
+    },
+    "autonomia": {
+      "titulo": "Contexto que aprende",
+      "texto": "Quem cria e quem revisa precisam ler coisas diferentes, senão o segundo repete a cegueira do primeiro. E toda correção feita por uma pessoa é contexto que faltava. Ela merece virar regra, exemplo ou teste, com aprovação."
+    }
+  },
+  "itens": [
+    {
+      "id": "instrucoes",
+      "nivel": "base",
+      "conducao": "agente-prepara",
+      "titulo": "Porta de entrada para agentes",
+      "texto": "Um arquivo curto na raiz diz o que é o projeto, o que ler, o que rodar e o que nunca fazer.",
+      "semIsso": "Cada pessoa explica o sistema do seu jeito, a cada conversa.",
+      "pronto": "O arquivo existe, cabe em uma leitura e aponta para o resto.",
+      "prova": "AGENTS.md",
+      "exemplo": "Um arquivo de uma página: o que é o Folha, onde estão as regras, o que rodar no fim e o que nunca fazer.",
+      "referencia": {
+        "sistema": "Carbon",
+        "titulo": "AGENTS.md do repositório",
+        "url": "https://github.com/carbon-design-system/carbon/blob/main/AGENTS.md",
+        "olhe": "Veja como um arquivo curto diz como trabalhar no repositório e aponta onde ler o restante."
+      }
+    },
+    {
+      "id": "texto-puro",
+      "nivel": "base",
+      "conducao": "agente-executa",
+      "titulo": "Documentação em texto",
+      "texto": "Toda página pode ser lida sem abrir navegador, sem JavaScript e sem depender de imagem.",
+      "semIsso": "A regra está num vídeo, numa imagem ou numa aba que o agente não abre.",
+      "pronto": "Cada página tem versão em markdown, gerada da mesma fonte que a página para pessoas.",
+      "prova": "/componentes/botao.md",
+      "exemplo": "O vídeo de movimento tem uma versão escrita. A página do site e o arquivo do agente saem do mesmo texto.",
+      "referencia": {
+        "sistema": "Cloudscape",
+        "titulo": "Botão em markdown",
+        "url": "https://cloudscape.design/components/button/index.html.md",
+        "olhe": "Repare que a página do botão se lê inteira em texto puro, com link separado para as propriedades."
+      }
+    },
+    {
+      "id": "indice",
+      "nivel": "base",
+      "conducao": "agente-executa",
+      "titulo": "Índice do sistema",
+      "texto": "Uma lista única de componentes, padrões e tokens, com uma linha sobre cada um, o endereço e as peças de que ele depende.",
+      "semIsso": "O agente usa os três componentes que achou e ignora os outros quarenta.",
+      "pronto": "O índice é gerado a cada versão, cobre todas as páginas e mostra o que uma mudança afeta.",
+      "prova": "llms.txt",
+      "exemplo": "Uma página só, com nome, uso e endereço de cada peça. Diálogo: usa Botão e Título. Mudou o Botão, reveja o Diálogo.",
+      "referencia": {
+        "sistema": "Ant Design",
+        "titulo": "llms.txt, o índice do sistema",
+        "url": "https://ant.design/llms.txt",
+        "olhe": "Veja a lista única que leva à documentação completa e a cada página em markdown."
+      }
+    },
+    {
+      "id": "sob-demanda",
+      "nivel": "escala",
+      "conducao": "agente-prepara",
+      "titulo": "Consulta sob demanda",
+      "texto": "O agente busca o componente ou a regra de que precisa, em vez de receber o manual inteiro.",
+      "semIsso": "O contexto enche de coisa irrelevante, custa mais e a regra importante se perde.",
+      "pronto": "Um agente lista, busca e abre um item por vez, e cada página trata de um assunto só.",
+      "prova": "servidor MCP ou CLI",
+      "exemplo": "Ele busca o componente pelo nome e recebe só aquela ficha. O manual inteiro não entra na conversa.",
+      "referencia": {
+        "sistema": "shadcn/ui",
+        "titulo": "Servidor MCP",
+        "url": "https://ui.shadcn.com/docs/mcp",
+        "olhe": "Note que o agente pode navegar, buscar e instalar componentes um a um, conforme o pedido."
+      }
+    },
+    {
+      "id": "receitas",
+      "nivel": "escala",
+      "conducao": "agente-prepara",
+      "titulo": "Receitas para tarefas repetidas",
+      "texto": "Criar uma página, migrar um componente, revisar acessibilidade: instruções por tarefa, com ordem e critério de saída.",
+      "semIsso": "O resultado depende de quem escreveu o pedido.",
+      "pronto": "As tarefas mais comuns têm receita versionada e testada.",
+      "prova": "skills/*/SKILL.md",
+      "exemplo": "Criar página nova: ler o padrão, montar com peças existentes, conferir, listar o que ficou em dúvida.",
+      "referencia": {
+        "sistema": "Fluent UI",
+        "titulo": "Instruções para agentes e suas skills",
+        "url": "https://github.com/microsoft/fluentui/blob/master/AGENTS.md",
+        "olhe": "Vá à tabela de skills no fim: cada tarefa repetida tem um comando e um propósito definidos."
+      }
+    },
+    {
+      "id": "versao-contexto",
+      "nivel": "escala",
+      "conducao": "agente-executa",
+      "titulo": "Contexto com versão",
+      "texto": "Toda resposta informa a versão do sistema e a data. O contexto sai na mesma publicação do código, de preferência dentro do próprio pacote.",
+      "semIsso": "O agente segue a documentação nova com o pacote antigo instalado.",
+      "pronto": "A versão lida pelo agente é conferida com a versão instalada.",
+      "prova": "cabeçalho com versão e data",
+      "exemplo": "A documentação vem na pasta do pacote instalado, com versão e data. O agente confere as duas antes de começar.",
+      "referencia": {
+        "sistema": "Ant Design",
+        "titulo": "CLI com consulta por versão",
+        "url": "https://ant.design/docs/react/cli.md",
+        "olhe": "Observe que a consulta identifica a versão instalada no projeto e responde com base nela."
+      }
+    },
+    {
+      "id": "por-papel",
+      "nivel": "autonomia",
+      "conducao": "pessoa",
+      "titulo": "Contexto por tarefa",
+      "texto": "Quem cria, quem revisa e quem migra recebe recortes diferentes do sistema.",
+      "semIsso": "O agente revisor usa as mesmas suposições do agente que criou.",
+      "pronto": "Cada tarefa tem lista do que carregar e do que deixar fora.",
+      "prova": "contexto/*.json",
+      "exemplo": "Quem revisa lê critérios e erros comuns, e não vê a justificativa de quem criou.",
+      "referencia": {
+        "sistema": "Fluent UI",
+        "titulo": "Skill de revisão de mudanças",
+        "url": "https://github.com/microsoft/fluentui/blob/HEAD/.agents/skills/review-pr/SKILL.md",
+        "olhe": "Veja que quem revisa recebe um roteiro próprio, e o que é conferido muda conforme o tipo de mudança."
+      }
+    },
+    {
+      "id": "memoria",
+      "nivel": "autonomia",
+      "conducao": "agente-prepara",
+      "titulo": "Correção vira regra",
+      "texto": "O que uma pessoa corrige volta ao sistema como regra, exemplo ou teste, depois de aprovado.",
+      "semIsso": "Você corrige a mesma coisa toda semana.",
+      "pronto": "Existe um caminho da correção até a regra, com aprovação e data.",
+      "prova": "correcoes.md",
+      "exemplo": "Toda correção entra numa lista. Na sexta decidimos quais viram regra, exemplo ou teste."
+    }
+  ]
+}

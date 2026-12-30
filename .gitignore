@@ -4,7 +4,11 @@
 !/.github/
 !/.gitignore
 !/app/
+!/conteudo/
+!/esquema/
+!/scripts/
 !/testes/
+!/AGENTS.md
 !/CHANGELOG.md
 !/CODE_OF_CONDUCT.md
 !/CONTRIBUTING.md
@@ -12,13 +16,7 @@
 !/LICENSE-CONTEUDO.md
 !/README.md
 !/SECURITY.md
-!/conferir-links.mjs
 !/config.mjs
-!/conteudo.mjs
-!/ensino.mjs
-!/exemplos.json
-!/formatos.mjs
-!/montar.mjs
 !/package.json
 !/package-lock.json
 

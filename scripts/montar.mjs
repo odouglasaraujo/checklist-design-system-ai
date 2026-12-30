@@ -1,33 +1,18 @@
-// Gera checklist/site a partir de conteudo.mjs. Um HTML só, sem dependência, legível sem JavaScript.
+// Gera o site e os arquivos para agentes a partir da pasta conteudo/. Um HTML só, sem dependência, legível sem JavaScript.
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync } from 'node:fs';
 import * as c from './conteudo.mjs';
 import { createHash } from 'node:crypto';
-import { config, pendente } from './config.mjs';
-import { aulas, vocabulario, modelos } from './ensino.mjs';
+import { config, pendente } from '../config.mjs';
 import { NOME, checklistMd, pedidoAuditoria } from './formatos.mjs';
 
 // --publicar gera a pasta final, sem os avisos de prévia. A pasta site/ é só para ver no computador.
 const pacote = process.argv.includes('--publicar'), publicar = pacote || !!process.env.PUBLICAR;
-const ler = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
+const raiz = new URL('../', import.meta.url), ler = (p) => readFileSync(new URL(p, raiz), 'utf8');
 const e = (s) => String(s).replace(/[&<>"]/g, (x) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]));
-const exemplos = JSON.parse(ler('./exemplos.json'));
-for (const a of c.areas) {
-  Object.assign(a, aulas[a.id]);
-  if (!a.aula || !a.cena || c.niveis.some((n) => !a.licoes[n.id])) throw new Error('Falta a aula de ' + a.id);
-  for (const x of a.itens) {
-    if (!(x.modelo = modelos[x.id])) throw new Error('Falta o exemplo escrito de ' + x.id);
-    if (!exemplos[x.id]) continue;
-    const { sistema, titulo, url, olhe } = exemplos[x.id];
-    if (!/^https:\/\//.test(url) || !sistema || !titulo || !olhe) throw new Error('Referência incompleta: ' + x.id);
-    x.referencia = { sistema, titulo, url, olhe };
-  }
-}
 const d = { versao: c.versao, premissa: c.premissa, niveis: c.niveis, quem: c.quem, areas: c.areas };
 
 const ids = [...c.itens, ...c.areas, ...c.niveis, { id: 'auditoria' }, { id: 'metodo' }, { id: 'apoiar' }, { id: 'inicio' }].map((x) => x.id);
 if (new Set(ids).size !== ids.length) throw new Error('Há ids repetidos: ' + ids.filter((x, n) => ids.indexOf(x) !== n));
-for (const a of c.areas) if (a.itens.length !== 8) throw new Error(`${a.id} precisa de 8 itens`);
-if ((JSON.stringify(d) + JSON.stringify(vocabulario)).includes('—')) throw new Error('A marca não usa travessão');
 
 const total = c.itens.length;
 const nomeNivel = Object.fromEntries(c.niveis.map((n) => [n.id, n.nome]));
@@ -219,7 +204,7 @@ ${ler('./app/app.css')}
     <div class="passo"><h3>Níveis</h3><div><dl class="lista">${c.niveis.map((n) => `<div><dt>${n.nome}</dt><dd>${n.frase}</dd></div>`).join('')}</dl><p>A ordem é de dependência. Autonomia sobre uma Base incompleta acelera o erro.</p></div></div>
     <div class="passo"><h3>O que conta como pronto</h3><div><p>Um item está pronto quando o critério é verdadeiro e existe uma prova: arquivo, relatório ou registro. O nome do arquivo é sugestão. O que não se aplica ao seu contexto sai da conta.</p></div></div>
     <div class="passo"><h3>Referências e exemplos</h3><div><p>As referências são páginas públicas de design systems e projetos abertos, lidas em dezembro de 2026. Cada uma mostra um ponto bem resolvido, às vezes só parte do critério, e não vale como aprovação do sistema inteiro.</p><p>Os exemplos fictícios são da Folha, um clube de assinatura de livros que inventamos para ensinar.</p></div></div>
-    <div class="passo"><h3>Palavras que aparecem aqui</h3><div><dl class="lista">${vocabulario.map(([t, x]) => `<div><dt>${t}</dt><dd>${x}</dd></div>`).join('')}</dl></div></div>
+    <div class="passo"><h3>Palavras que aparecem aqui</h3><div><dl class="lista">${c.vocabulario.map(([t, x]) => `<div><dt>${t}</dt><dd>${x}</dd></div>`).join('')}</dl></div></div>
     <div class="passo"><h3>O que as medições mostram</h3><div>
       <p>A Sanity refez o próprio sistema pensando em agentes e repetiu o mesmo pedido 30 vezes por modelo. No Opus 4.8, as telas que compilam foram de 40% para 100%. ${fora(S.sanity, 'Ver o teste')}.</p>
       <p>A Atlassian comparou contexto em arquivo único com consulta sob demanda. Numa tela de login, o arquivo único gastou cerca de 92% mais tokens. ${fora(S.atl, 'Ver o teste')}.</p>
@@ -275,7 +260,7 @@ ${ler('./app/app.css')}
 <div class="aviso" role="status" aria-live="polite" data-aviso></div>
 <script type="application/json" id="x-dados">${JSON.stringify(d).replace(/</g, '\\u003c')}</script>
 <script>(() => {
-${ler('./formatos.mjs').replace(/^export /gm, '')}
+${ler('./scripts/formatos.mjs').replace(/^export /gm, '')}
 ${ler('./app/app.js')}
 })();</script>
 </body>
@@ -290,17 +275,18 @@ html = html.replace('<!--seguranca-->', () => `<meta http-equiv="Content-Securit
 const todos = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
 if (new Set(todos).size !== todos.length) throw new Error('Id repetido no HTML: ' + todos.filter((x, n) => todos.indexOf(x) !== n));
 
-const site = new URL(pacote ? './publicar/' : './site/', import.meta.url);
+const site = new URL(pacote ? './publicar/' : './site/', raiz);
 mkdirSync(site, { recursive: true });
 const gravar = (n, t) => writeFileSync(new URL(n, site), t);
 gravar('index.html', html);
-if (existsSync(new URL('./app/compartilhar.png', import.meta.url))) copyFileSync(new URL('./app/compartilhar.png', import.meta.url), new URL('compartilhar.png', site));
+if (existsSync(new URL('./app/compartilhar.png', raiz))) copyFileSync(new URL('./app/compartilhar.png', raiz), new URL('compartilhar.png', site));
 gravar('checklist.md', checklistMd(d));
 gravar('auditoria.md', pedidoAuditoria(d));
-gravar('checklist.json', JSON.stringify({ nome: NOME, ...d }, null, 2) + '\n');
-gravar('llms.txt', `# ${NOME}\n\n> ${c.premissa} ${total} itens em ${c.areas.length} áreas e três níveis, cada um com explicação, critério de pronto, prova e, quando existe, referência real.\n\n## Conteúdo\n\n- [Checklist completo](checklist.md): todos os itens em markdown\n- [Dados](checklist.json): a mesma lista em JSON\n- [Pedido de auditoria](auditoria.md): instruções para avaliar um projeto e o formato da resposta\n\n## Áreas\n\n${c.areas.map((a) => `- ${a.nome}: ${a.chamada.toLowerCase()}`).join('\n')}\n`);
+gravar('checklist.json', JSON.stringify({ ...(config.site && { $schema: new URL('checklist.schema.json', config.site).href }), nome: NOME, ...d }, null, 2) + '\n');
+gravar('checklist.schema.json', ler('./esquema/checklist.schema.json'));
+gravar('llms.txt', `# ${NOME}\n\n> ${c.premissa} ${total} itens em ${c.areas.length} áreas e três níveis, cada um com explicação, critério de pronto, prova e, quando existe, referência real.\n\n## Conteúdo\n\n- [Checklist completo](checklist.md): todos os itens em markdown\n- [Dados](checklist.json): a mesma lista em JSON\n- [Esquema dos dados](checklist.schema.json): o significado de cada campo, em JSON Schema\n- [Pedido de auditoria](auditoria.md): instruções para avaliar um projeto e o formato da resposta\n\n## Áreas\n\n${c.areas.map((a) => `- ${a.nome}: ${a.chamada.toLowerCase()}`).join('\n')}\n`);
 if (pacote && !config.site) pendente('endereco');
-console.log(`${pacote ? 'pasta publicar/ pronta' : 'site pronto'}: ${total} itens, ${Object.keys(exemplos).length} referências, ${(html.length / 1024).toFixed(0)} KB`);
+console.log(`${pacote ? 'pasta publicar/ pronta' : 'site pronto'}: ${total} itens, ${c.itens.filter((x) => x.referencia).length} referências, ${(html.length / 1024).toFixed(0)} KB`);
 const faltam = pendente();
 if (faltam.length) console.log(`falta preencher em config.mjs: ${faltam.join(', ')}`);
 if (process.env.EXIGIR && faltam.length) process.exit(1);

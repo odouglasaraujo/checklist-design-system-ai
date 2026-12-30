@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, mkdirSync } from 'node:fs';
 import { chromium } from 'playwright';
-import { itens, areas } from '../conteudo.mjs';
+import { itens, areas } from '../scripts/conteudo.mjs';
 
 const raiz = new URL(`../${process.env.PASTA || 'site'}/`, import.meta.url), URL0 = process.env.ENDERECO || new URL('index.html', raiz).href;
 const fotos = process.env.FOTOS; if (fotos) mkdirSync(fotos, { recursive: true });
@@ -33,7 +33,7 @@ teste('os mesmos 64 itens em todos os formatos', async (p) => {
 });
 
 teste('cada seção ensina e mostra referência real', async (p) => {
-  const refs = Object.values(JSON.parse(readFileSync(new URL('../exemplos.json', import.meta.url), 'utf8'))), md = ler('checklist.md');
+  const refs = itens.flatMap((x) => x.referencia || []), md = ler('checklist.md');
   assert.equal(await p.locator('.cena').count(), 8); assert.equal(await p.locator('.licao').count(), 24); assert.equal(await p.locator('.refs li').count(), refs.length);
   assert.equal(await p.locator('.grupo:not(:has(.refs))').count(), 0); assert(refs.every((r) => md.includes(r.url)));
   assert.equal(await p.locator('.tela--areas textarea').count(), 0);

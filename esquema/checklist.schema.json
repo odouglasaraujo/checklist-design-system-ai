@@ -1,0 +1,351 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://checklist-design-system-ai.vercel.app/checklist.schema.json",
+  "title": "Checklist de design system AI native",
+  "description": "Formato do checklist.json publicado, para usar os itens em outra ferramenta.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "nome",
+    "versao",
+    "premissa",
+    "niveis",
+    "quem",
+    "areas"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "nome": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Nome do checklist."
+    },
+    "versao": {
+      "type": "string",
+      "description": "Versão do conteúdo."
+    },
+    "premissa": {
+      "type": "string",
+      "minLength": 1,
+      "description": "A ideia central."
+    },
+    "niveis": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "nome",
+          "frase"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "base",
+              "escala",
+              "autonomia"
+            ],
+            "description": "Base vem primeiro, depois Escala, depois Autonomia. Um nível prepara o outro."
+          },
+          "nome": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Nome do nível."
+          },
+          "frase": {
+            "type": "string",
+            "minLength": 1,
+            "description": "O que muda quando ele está pronto."
+          }
+        }
+      }
+    },
+    "quem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "P",
+        "J",
+        "A"
+      ],
+      "properties": {
+        "P": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Pessoa decide."
+        },
+        "J": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Agente prepara."
+        },
+        "A": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Agente executa."
+        }
+      }
+    },
+    "areas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "nome",
+          "chamada",
+          "texto",
+          "fontes",
+          "itens",
+          "aula",
+          "cena",
+          "licoes"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+            "description": "Identificador da área."
+          },
+          "nome": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Nome da área."
+          },
+          "chamada": {
+            "type": "string",
+            "minLength": 1,
+            "description": "A ideia da área."
+          },
+          "texto": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Por que a área existe."
+          },
+          "fontes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "nome",
+                "url"
+              ],
+              "properties": {
+                "nome": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Nome da fonte."
+                },
+                "url": {
+                  "type": "string",
+                  "pattern": "^https://[^\\s]+$",
+                  "description": "Endereço público, sempre https."
+                }
+              }
+            }
+          },
+          "itens": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/item"
+            }
+          },
+          "aula": {
+            "type": "string",
+            "minLength": 1,
+            "description": "O conceito."
+          },
+          "cena": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "pedido",
+              "sem",
+              "com"
+            ],
+            "properties": {
+              "pedido": {
+                "type": "string",
+                "minLength": 1,
+                "description": "O pedido."
+              },
+              "sem": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "string"
+                },
+                "description": "Sem contexto: o que o agente encontra e o que faz."
+              },
+              "com": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "string"
+                },
+                "description": "Com contexto: o que o agente encontra e o que faz."
+              }
+            }
+          },
+          "licoes": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "base",
+              "escala",
+              "autonomia"
+            ],
+            "properties": {
+              "base": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "string"
+                },
+                "description": "Título e texto."
+              },
+              "escala": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "string"
+                },
+                "description": "Título e texto."
+              },
+              "autonomia": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "string"
+                },
+                "description": "Título e texto."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "quem",
+        "titulo",
+        "texto",
+        "semIsso",
+        "pronto",
+        "prova",
+        "area",
+        "nivel",
+        "modelo"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+          "description": "Identificador estável do item."
+        },
+        "quem": {
+          "enum": [
+            "P",
+            "J",
+            "A"
+          ],
+          "description": "Quem conduz. O significado de cada letra está em quem."
+        },
+        "titulo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "O que precisa existir, em poucas palavras."
+        },
+        "texto": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Explica o item."
+        },
+        "semIsso": {
+          "type": "string",
+          "minLength": 1,
+          "description": "O que acontece quando ele falta."
+        },
+        "pronto": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Critério que dá para responder com sim ou não."
+        },
+        "prova": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Onde costuma ficar a prova. O nome do arquivo pode ser outro."
+        },
+        "area": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+          "description": "Área do item."
+        },
+        "nivel": {
+          "enum": [
+            "base",
+            "escala",
+            "autonomia"
+          ],
+          "description": "Base vem primeiro, depois Escala, depois Autonomia. Um nível prepara o outro."
+        },
+        "modelo": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Exemplo de um produto fictício."
+        },
+        "referencia": {
+          "type": "object",
+          "description": "Página pública que mostra o item bem resolvido. Sem uma boa, deixe de fora.",
+          "additionalProperties": false,
+          "required": [
+            "sistema",
+            "titulo",
+            "url",
+            "olhe"
+          ],
+          "properties": {
+            "sistema": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Quem publicou."
+            },
+            "titulo": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Título da página."
+            },
+            "url": {
+              "type": "string",
+              "pattern": "^https://[^\\s]+$",
+              "description": "Endereço público, sempre https."
+            },
+            "olhe": {
+              "type": "string",
+              "minLength": 1,
+              "description": "O que observar nela, inclusive o que falta."
+            }
+          }
+        }
+      }
+    }
+  }
+}

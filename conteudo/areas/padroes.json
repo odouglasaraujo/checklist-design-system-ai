@@ -1,0 +1,177 @@
+{
+  "$schema": "../../esquema/area.schema.json",
+  "id": "padroes",
+  "nome": "Padrões",
+  "chamada": "Da peça à experiência",
+  "texto": "Componente certo no lugar errado ainda é experiência ruim. Padrões ensinam ao agente como as peças resolvem a tarefa de uma pessoa.",
+  "fontes": [
+    "guia",
+    "wcag",
+    "sanity",
+    "cloudscape"
+  ],
+  "aula": "Padrão é a resposta do sistema para uma tarefa inteira: buscar, pagar, corrigir um erro. Ele junta componentes, texto e ordem. Enquanto o componente ensina a peça, o padrão ensina a intenção de quem usa, e é nele que a experiência ganha coerência.",
+  "cena": {
+    "pedido": "Crie a busca de livros.",
+    "semContexto": {
+      "encontra": "Campo, botão e lista.",
+      "faz": "Entrega a busca e esquece quem não encontrou nada."
+    },
+    "comContexto": {
+      "encontra": "Busca: campo no topo, sugestões ao digitar e saída quando não há resultado.",
+      "faz": "Entrega a tarefa completa, com próximo passo para quem não achou."
+    }
+  },
+  "licoes": {
+    "base": {
+      "titulo": "Tarefas resolvidas por inteiro",
+      "texto": "Escolha as cinco tarefas que mais se repetem e resolva cada uma até o fim, com texto real. Ao lado, mostre o erro comum e o motivo, porque agente e gente aprendem imitando. Dê a cada exemplo um nome claro: em um teste do Storybook, o agente escolheu 61% deles só pelo nome."
+    },
+    "escala": {
+      "titulo": "O critério por trás do exemplo",
+      "texto": "Exemplo sozinho vira cópia. Para adaptar a um caso novo, é preciso saber o que nele é regra e o que é detalhe. Nesta etapa entram a voz do produto, a hierarquia e os casos extremos. São eles que mantêm a coerência quando muitos times escrevem e montam telas."
+    },
+    "autonomia": {
+      "titulo": "Quando a interface tem IA dentro",
+      "texto": "Aqui o assunto muda de lado: a IA deixa de ajudar a construir e passa a aparecer para a pessoa. Ela precisa saber de onde veio a resposta, o quanto confiar e como desfazer. Decida também o que nunca pode ser montado na hora."
+    }
+  },
+  "itens": [
+    {
+      "id": "tarefas",
+      "nivel": "base",
+      "conducao": "pessoa",
+      "titulo": "Padrões por tarefa",
+      "texto": "Buscar, preencher, confirmar, recuperar de erro: cada tarefa frequente tem uma solução de referência.",
+      "semIsso": "Dez pedidos parecidos geram dez fluxos diferentes.",
+      "pronto": "As cinco tarefas mais frequentes do produto têm padrão documentado.",
+      "prova": "padroes/*.md",
+      "exemplo": "Escolher livro, pausar assinatura, trocar endereço, pagar e pedir ajuda. Cada uma tem um fluxo aprovado.",
+      "referencia": {
+        "sistema": "GOV.UK Design System",
+        "titulo": "Conferir respostas antes de enviar",
+        "url": "https://design-system.service.gov.uk/patterns/check-answers/",
+        "olhe": "Uma tarefa frequente resolvida por inteiro: a página é organizada pelo que a pessoa precisa fazer."
+      }
+    },
+    {
+      "id": "trechos",
+      "nivel": "base",
+      "conducao": "agente-prepara",
+      "titulo": "Exemplos prontos para copiar",
+      "texto": "Trechos completos que rodam, com o motivo da composição, o caso em que servem e um nome que diz o que ensinam.",
+      "semIsso": "O agente aprende composição com o que encontrar no repositório, inclusive o que envelheceu.",
+      "pronto": "Cada padrão tem um exemplo testado, e dá para saber o que ele ensina só pelo nome.",
+      "prova": "exemplos/*",
+      "exemplo": "\"Pausar assinatura com data de volta\": o nome já diz o que o exemplo ensina. Ele está completo, funciona e explica cada escolha.",
+      "referencia": {
+        "sistema": "Cloudscape",
+        "titulo": "Estados vazios",
+        "url": "https://cloudscape.design/patterns/general/empty-states/",
+        "olhe": "Cada exemplo vem com código completo e com a situação em que serve: lista vazia ou filtro sem resultado."
+      }
+    },
+    {
+      "id": "certo-errado",
+      "nivel": "base",
+      "conducao": "agente-prepara",
+      "titulo": "Contraexemplos explicados",
+      "texto": "O erro comum, o motivo de ser erro e a versão corrigida.",
+      "semIsso": "O agente repete o engano porque só conhece o acerto.",
+      "pronto": "Cada padrão traz ao menos um contraexemplo com a correção.",
+      "prova": "padroes/*.md · evite",
+      "exemplo": "Erro: \"Tem certeza?\" com Sim e Não. Certo: \"Pausar por um mês?\" com Pausar e Manter ativa.",
+      "referencia": {
+        "sistema": "Atlassian",
+        "titulo": "Botão: uso",
+        "url": "https://atlassian.design/components/button/usage",
+        "olhe": "Em botão desabilitado, veja o erro comum, o motivo de ser um problema e a alternativa indicada."
+      }
+    },
+    {
+      "id": "voz",
+      "nivel": "escala",
+      "conducao": "pessoa",
+      "titulo": "Voz com exemplos",
+      "texto": "Como o produto fala em erro, sucesso, espera e pedido de dado, com o certo e o errado lado a lado.",
+      "semIsso": "O texto sai correto e com a cara de qualquer outro produto.",
+      "pronto": "Há exemplos aprovados para cada momento, e termos proibidos listados.",
+      "prova": "voz.md",
+      "exemplo": "Dizemos o que aconteceu e a saída: \"Não achamos esse CEP. Confira os números ou escreva o endereço.\" Nunca \"ops\".",
+      "referencia": {
+        "sistema": "Atlassian",
+        "titulo": "Mensagens de erro",
+        "url": "https://atlassian.design/foundations/content/designing-messages/error-messages",
+        "olhe": "Repare nos pares de certo e errado e na orientação de tom, inclusive sobre pedir desculpa no erro."
+      }
+    },
+    {
+      "id": "hierarquia",
+      "nivel": "escala",
+      "conducao": "pessoa",
+      "titulo": "Regras de hierarquia",
+      "texto": "Quantas ações principais por página, o que vem primeiro, quando agrupar e quando separar.",
+      "semIsso": "Tudo ganha destaque, e a pessoa não sabe por onde começar.",
+      "pronto": "As regras de composição podem ser conferidas por quem não participou do projeto.",
+      "prova": "composicao.md",
+      "exemplo": "Uma ação principal por página. Primeiro a situação da assinatura, depois o que dá para fazer, por último o histórico.",
+      "referencia": {
+        "sistema": "Primer",
+        "titulo": "Botão",
+        "url": "https://primer.style/product/components/button/",
+        "olhe": "Nas variantes, há limite claro para o botão primário: nunca mais de um no grupo e raramente na página."
+      }
+    },
+    {
+      "id": "extremos",
+      "nivel": "escala",
+      "conducao": "agente-prepara",
+      "titulo": "Conteúdo de verdade nos extremos",
+      "texto": "Nome longo, lista vazia, valor alto, outro idioma e conexão lenta fazem parte do padrão.",
+      "semIsso": "A tela funciona com o texto de exemplo e quebra com o primeiro cliente.",
+      "pronto": "Os exemplos usam dados fictícios que cobrem os extremos.",
+      "prova": "dados-exemplo.json",
+      "exemplo": "Testamos com título de 90 letras, nenhum livro, 300 livros e conexão lenta.",
+      "referencia": {
+        "sistema": "GOV.UK Design System",
+        "titulo": "Pedir nomes",
+        "url": "https://design-system.service.gov.uk/patterns/names/",
+        "olhe": "O campo é pensado para nomes longos e para todos os caracteres que as pessoas reais precisam digitar."
+      }
+    },
+    {
+      "id": "ia-interface",
+      "nivel": "autonomia",
+      "conducao": "pessoa",
+      "titulo": "Padrões para produto com IA",
+      "texto": "Como mostrar que houve IA, de onde veio a resposta, o grau de certeza, como corrigir e como desfazer.",
+      "semIsso": "Cada time inventa a própria forma de pedir confiança.",
+      "pronto": "Há padrão para origem, incerteza, espera, correção e desfazer.",
+      "prova": "padroes/ia.md",
+      "exemplo": "A sugestão traz \"Sugerido a partir das suas leituras\", com Trocar e Não quero mais assim.",
+      "referencia": {
+        "sistema": "Cloudscape",
+        "titulo": "Sinal de confiança da IA",
+        "url": "https://cloudscape.design/ai/refining/confidence-signal/",
+        "olhe": "Os níveis de certeza se baseiam em evidência, e resposta bem confirmada não ganha selo nenhum."
+      }
+    },
+    {
+      "id": "geracao",
+      "nivel": "autonomia",
+      "conducao": "agente-prepara",
+      "titulo": "Limites para interface gerada",
+      "texto": "Quais partes o agente pode montar na hora e quais precisam vir prontas e aprovadas.",
+      "semIsso": "Um fluxo sensível muda de forma a cada visita.",
+      "pronto": "Há uma lista do que pode ser gerado em uso, com componentes permitidos.",
+      "prova": "geracao.json",
+      "exemplo": "O agente pode montar vitrines com cartões do sistema. Pagamento e cancelamento são sempre as páginas aprovadas.",
+      "referencia": {
+        "sistema": "A2UI (Google)",
+        "titulo": "Catálogos de componentes",
+        "url": "https://a2ui.org/concepts/catalogs/",
+        "olhe": "O agente só pede componentes e propriedades do catálogo aprovado, nunca HTML ou script soltos."
+      }
+    }
+  ]
+}

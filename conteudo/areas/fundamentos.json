@@ -1,0 +1,170 @@
+{
+  "$schema": "../../esquema/area.schema.json",
+  "id": "fundamentos",
+  "nome": "Fundamentos",
+  "chamada": "Valores que carregam significado",
+  "texto": "Um agente lê o nome do token antes de ver a cor. Se o nome diz a função, ele acerta o uso. Se diz a aparência, ele chuta.",
+  "fontes": [
+    "dtcg",
+    "resolver",
+    "material"
+  ],
+  "aula": "Token é uma decisão de design com nome: uma cor, um espaço, um tamanho de letra. O nome é a parte que o agente lê. Quando ele carrega a função, a escolha certa fica óbvia para quem desenha, para quem programa e para a máquina.",
+  "cena": {
+    "pedido": "Avise que o cartão venceu.",
+    "semContexto": {
+      "encontra": "vermelho-500",
+      "faz": "Usa o vermelho na mensagem, no título e na borda."
+    },
+    "comContexto": {
+      "encontra": "texto-erro: mensagem de erro, sobre fundo claro.",
+      "faz": "Usa só na mensagem, num par com contraste aprovado."
+    }
+  },
+  "licoes": {
+    "base": {
+      "titulo": "Nomes que dizem a função",
+      "texto": "Pense em duas camadas. A primeira guarda valores, como cinza-600. A segunda guarda usos, como texto-apoio, e aponta para a primeira. O produto só conhece a segunda. Assim a marca muda um valor num lugar só, e o agente escolhe pelo uso."
+    },
+    "escala": {
+      "titulo": "Combinações que já nascem certas",
+      "texto": "Dois tokens corretos podem formar um par ruim: texto claro sobre fundo claro, espaço de seção dentro de um grupo. Nesta etapa você documenta as relações entre os valores. É o que mantém ritmo e contraste quando muitos times montam telas ao mesmo tempo."
+    },
+    "autonomia": {
+      "titulo": "Valores que se mantêm sozinhos",
+      "texto": "Todo sistema envelhece. O token antigo continua no código, e o agente aprende com o que mais aparece. Dizer no próprio arquivo o que saiu de uso, e o que entrou no lugar, transforma limpeza em rotina."
+    }
+  },
+  "itens": [
+    {
+      "id": "formato-tokens",
+      "nivel": "base",
+      "conducao": "agente-executa",
+      "titulo": "Tokens em formato aberto",
+      "texto": "Cor, tipo, espaço, raio, sombra e movimento em JSON, no formato do Design Tokens Community Group.",
+      "semIsso": "Cada ferramenta interpreta seus valores de um jeito, e o agente copia o número solto.",
+      "pronto": "Um arquivo de tokens válido, com tipo declarado, alimenta design e código.",
+      "prova": "tokens.json · $type e $value",
+      "exemplo": "Os tokens ficam em tokens.json, no formato aberto. Design e código leem dali. Ninguém digita cor à mão.",
+      "referencia": {
+        "sistema": "Primer",
+        "titulo": "Tokens de cor de fundo em JSON",
+        "url": "https://github.com/primer/primitives/blob/main/src/tokens/functional/color/bgColor.json5",
+        "olhe": "Cada token declara valor, tipo e descrição no mesmo bloco, com as variações de tema ao lado."
+      }
+    },
+    {
+      "id": "camadas",
+      "nivel": "base",
+      "conducao": "pessoa",
+      "titulo": "Nome por função",
+      "texto": "Duas camadas: valores brutos e tokens com função, como texto de apoio ou fundo de erro. O produto consome só a segunda.",
+      "semIsso": "Azul 500 vira cor de link, de borda e de gráfico no mesmo projeto.",
+      "pronto": "Componentes e produtos usam somente tokens de função.",
+      "prova": "tokens/funcao.json",
+      "exemplo": "Usamos texto-apoio e fundo-erro. Nomes como cinza-600 existem só na camada interna e nunca aparecem no produto.",
+      "referencia": {
+        "sistema": "Fluent 2",
+        "titulo": "Design tokens",
+        "url": "https://fluent2.microsoft.design/design-tokens",
+        "olhe": "Compare as duas camadas: tokens globais guardam o valor bruto e tokens alias dão o contexto de uso."
+      }
+    },
+    {
+      "id": "descricao-token",
+      "nivel": "base",
+      "conducao": "agente-prepara",
+      "titulo": "Descrição em cada token",
+      "texto": "Quando usar, quando evitar e com que par ele funciona, dentro do próprio token.",
+      "semIsso": "Entre dois tokens parecidos, o agente escolhe pela ordem alfabética.",
+      "pronto": "Todo token de função tem descrição com uso e limite.",
+      "prova": "tokens.json · $description",
+      "exemplo": "texto-apoio é para legenda e ajuda. Em mensagem de erro, use texto-erro, mesmo quando a legenda também for pequena.",
+      "referencia": {
+        "sistema": "Atlassian",
+        "titulo": "Lista de todos os tokens",
+        "url": "https://atlassian.design/components/tokens/all-tokens",
+        "olhe": "Leia a coluna de descrição: ela diz onde usar e, em alguns casos, com qual token formar par."
+      }
+    },
+    {
+      "id": "pares",
+      "nivel": "escala",
+      "conducao": "agente-executa",
+      "titulo": "Pares de contraste aprovados",
+      "texto": "Quais textos podem ficar sobre quais fundos, com a razão medida em cada tema.",
+      "semIsso": "O agente usa dois tokens corretos numa combinação ilegível.",
+      "pronto": "A tabela de pares é gerada dos tokens e cumpre WCAG AA.",
+      "prova": "contraste.json",
+      "exemplo": "texto-apoio funciona sobre fundo e cartão. Sobre destaque, só texto-forte. Todos os pares têm no mínimo 4,5 para 1.",
+      "referencia": {
+        "sistema": "USWDS",
+        "titulo": "Uso de cor e o número mágico",
+        "url": "https://designsystem.digital.gov/design-tokens/color/overview/",
+        "olhe": "A diferença de grau entre duas cores indica o contraste, e dá para escolher o par sem medir um a um."
+      }
+    },
+    {
+      "id": "contextos",
+      "nivel": "escala",
+      "conducao": "agente-prepara",
+      "titulo": "Temas como contexto declarado",
+      "texto": "Claro, escuro, marca, densidade e contraste alto como variações do mesmo token, com ordem de resolução definida.",
+      "semIsso": "O tema escuro vira uma segunda paleta, inventada tela a tela.",
+      "pronto": "Trocar o contexto muda os valores sem mudar o nome de nenhum token.",
+      "prova": "*.resolver.json",
+      "exemplo": "No escuro mudam fundo, texto e borda. O destaque e os espaços continuam iguais. Os nomes não mudam.",
+      "referencia": {
+        "sistema": "Cloudscape",
+        "titulo": "Modos visuais",
+        "url": "https://cloudscape.design/foundation/visual-foundation/visual-modes/",
+        "olhe": "Claro e escuro aparecem como modos do mesmo sistema, ajustados a ambiente e preferência da pessoa."
+      }
+    },
+    {
+      "id": "escalas",
+      "nivel": "escala",
+      "conducao": "pessoa",
+      "titulo": "Escalas com regra de escolha",
+      "texto": "Espaço, tipo e raio têm poucos degraus e um critério que diz qual usar em cada relação.",
+      "semIsso": "Os valores são do sistema e o ritmo da página é aleatório.",
+      "pronto": "Cada degrau tem uma relação de uso: dentro do grupo, entre grupos, entre seções.",
+      "prova": "escalas.md",
+      "exemplo": "8 dentro do grupo, 24 entre grupos, 64 entre seções. Se parecer precisar de 16, reveja o agrupamento.",
+      "referencia": {
+        "sistema": "Carbon",
+        "titulo": "Espaçamento",
+        "url": "https://www.carbondesignsystem.com/building-blocks/foundations/spacing/overview",
+        "olhe": "Veja a escala com nomes de token e a parte que liga distância a relação entre os elementos."
+      }
+    },
+    {
+      "id": "ciclo-token",
+      "nivel": "autonomia",
+      "conducao": "agente-prepara",
+      "titulo": "Token que se aposenta sozinho",
+      "texto": "Token antigo aponta o substituto no próprio arquivo, com prazo de saída.",
+      "semIsso": "O agente aprende com o código antigo e espalha o que você quer remover.",
+      "pronto": "Todo token aposentado indica o substituto, e um agente abre a troca.",
+      "prova": "tokens.json · $deprecated",
+      "exemplo": "Marcamos como aposentado, com substituto e prazo de duas versões. Um agente propõe a troca e uma pessoa aprova.",
+      "referencia": {
+        "sistema": "Spectrum",
+        "titulo": "Tokens de cor com substituto declarado",
+        "url": "https://github.com/adobe/spectrum-design-data/blob/main/packages/tokens/src/color-aliases.json",
+        "olhe": "Busque por \"deprecated\": o token antigo traz o nome do substituto no próprio arquivo."
+      }
+    },
+    {
+      "id": "sincronia",
+      "nivel": "autonomia",
+      "conducao": "agente-executa",
+      "titulo": "Design e código na mesma versão",
+      "texto": "Uma rotina compara variáveis do design com tokens do código e relata cada diferença.",
+      "semIsso": "O agente lê duas verdades e escolhe a que encontrou primeiro.",
+      "pronto": "A comparação roda sozinha, e a diferença vira tarefa com dono.",
+      "prova": "relatorio-sincronia.json",
+      "exemplo": "Toda segunda uma rotina compara os dois. A diferença vira tarefa do dono dos fundamentos."
+    }
+  ]
+}
