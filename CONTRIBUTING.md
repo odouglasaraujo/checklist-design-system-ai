@@ -51,6 +51,8 @@ O checklist fica em 64 itens. Um item novo entra no lugar de outro mais fraco, e
 
 As pastas `site/` e `publicar/` são geradas. Não edite nelas.
 
+Por segurança, o `.gitignore` deixa de fora todo arquivo novo na raiz. Se o seu precisa entrar, inclua o nome na lista do começo do `.gitignore`.
+
 ## Passo a passo para mudar código
 
 Precisa do [Node](https://nodejs.org) 22 ou mais novo.
