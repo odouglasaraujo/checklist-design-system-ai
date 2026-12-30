@@ -1,0 +1,21 @@
+name: Sugerir referência
+description: Uma página pública que mostra um item bem resolvido
+labels: [referencia]
+body:
+  - type: input
+    id: item
+    attributes: { label: Item do checklist, placeholder: Nome por função }
+    validations: { required: true }
+  - type: input
+    id: link
+    attributes: { label: Link da página, placeholder: "https://" }
+    validations: { required: true }
+  - type: textarea
+    id: olhar
+    attributes: { label: O que observar, description: Em até duas frases. Se cobre só parte do critério, diga. }
+    validations: { required: true }
+  - type: checkboxes
+    id: relacao
+    attributes:
+      label: Relação
+      options: [{ label: Trabalho ou trabalhei nesse projeto }]

@@ -1,0 +1,15 @@
+/* Cores, fontes e tempos. Para usar com a sua identidade, mude aqui. */
+:root {
+  --papel: #F4F3EF;
+  --tinta: #111111;
+  --grafite: #55534F;
+  --rotulo: #67645E;
+  --cinza: #E6E4DE;
+  --lima: #D8FF3C;
+  --noite: #141413;
+  --noite-card: #242422;
+  --noite-texto: #C9C6BF;
+  --noite-rotulo: #9D9991;
+  --motion-medio: 560ms;
+  --motion-curva-entrada: cubic-bezier(0.16, 1, 0.3, 1);
+}

@@ -1,0 +1,15 @@
+name: Propor mudança em um item
+description: Um item confuso, que falta ou que sobra
+labels: [conteudo]
+body:
+  - type: input
+    id: item
+    attributes: { label: Qual item ou área }
+    validations: { required: true }
+  - type: textarea
+    id: problema
+    attributes: { label: O que está ruim hoje, description: Conte onde você travou ou o que ficou de fora. }
+    validations: { required: true }
+  - type: textarea
+    id: proposta
+    attributes: { label: Sua proposta, description: Para item novo, diga qual sairia no lugar. }

@@ -1,0 +1,13 @@
+name: Conferir links
+on:
+  schedule: [{ cron: "0 12 * * 1" }]
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: node conferir-links.mjs

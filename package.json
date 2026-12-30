@@ -1,0 +1,28 @@
+{
+  "name": "checklist-design-system-ai",
+  "version": "1.3.0",
+  "private": true,
+  "description": "Checklist educativo de design system para pessoas e agentes de IA",
+  "homepage": "https://odouglasaraujo.github.io/checklist-design-system-ai/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/odouglasaraujo/checklist-design-system-ai.git"
+  },
+  "author": "Douglas Araújo",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "montar": "node montar.mjs",
+    "publicar": "node montar.mjs --publicar",
+    "test": "node montar.mjs && node testes/fluxo.mjs",
+    "navegador": "playwright install chromium",
+    "links": "node conferir-links.mjs",
+    "imagem": "node montar.mjs && node imagem.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.0"
+  }
+}

@@ -1,0 +1,25 @@
+<!-- Ícones sólidos, 24×24. O corpo usa a cor do texto; o recorte (.k) usa a cor do fundo. -->
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Marcas de terceiros, usadas só como link para o perfil e o repositório -->
+  <symbol id="i-github" viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.2 0h13.6C15.46 0 16 .51 16 1.15v13.7c0 .64-.54 1.15-1.2 1.15H1.2C.54 16 0 15.49 0 14.85V1.15C0 .51.54 0 1.2 0zM2.54 6.17v7.22h2.4V6.17zM3.74 2.69a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5zM6.25 6.17v7.22h2.4V9.36c0-1.06.5-1.7 1.35-1.7.84 0 1.18.62 1.18 1.6v4.13h2.4V9.25C13.58 7 12.4 6 10.82 6c-1.1 0-1.8.55-2.17 1.19V6.17z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2.5 2 7.75 12 13l10-5.25z"/><path d="M4.2 10.9 2 12l10 5.25L22 12l-2.2-1.1L12 15z"/><path d="M4.2 15.15 2 16.25 12 21.5l10-5.25-2.2-1.1L12 19.25z"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M2.5 6.5A2.5 2.5 0 0 1 5 4h3.9c.7 0 1.3.3 1.8.8L12.2 6.5H19a2.5 2.5 0 0 1 2.5 2.5v8.5A2.5 2.5 0 0 1 19 20H5a2.5 2.5 0 0 1-2.5-2.5z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6.5 2.5h7.8L19.5 7.7v11.3a2.5 2.5 0 0 1-2.5 2.5H6.5A2.5 2.5 0 0 1 4 19V5a2.5 2.5 0 0 1 2.5-2.5z"/><path class="k" d="M8.5 13.5l2.4 2.4 4.6-4.8"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6.2c0 5 3.4 9.2 8 10.8 4.6-1.6 8-5.8 8-10.8V5z"/><path class="k" d="M8.6 12.2l2.4 2.4 4.4-4.6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path class="k" d="M12 7v5.2l3.3 2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="7.5" r="3.5"/><path d="M2 19.5c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2V21H2z"/><circle cx="17" cy="8.5" r="2.8"/><path d="M17.5 13.3c2.6.3 4.5 2.4 4.5 5V21h-4.3v-1.5c0-2.4-.9-4.6-2.6-6 .7-.2 1.5-.2 2.4-.2z"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="3"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="7" r="3"/><path d="M4.75 7h2.5v10h-2.5z"/><path d="M18 9.2c0 4.4-3.3 6.3-7.6 6.8l-2.6.3-.3-2.5 2.6-.3c3.4-.4 5.4-1.7 5.4-4.3z"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M10 2c.7 5 2.9 7.3 8 8-5.1.7-7.3 3-8 8-.7-5-2.9-7.3-8-8 5.1-.7 7.3-3 8-8z"/><path d="M19 14c.3 2.1 1.1 2.8 3 3-1.9.3-2.7 1-3 3-.3-2-1.1-2.7-3-3 1.9-.2 2.7-.9 3-3z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><rect x="3" y="12" width="4.5" height="9" rx="1.5"/><rect x="9.75" y="7" width="4.5" height="14" rx="1.5"/><rect x="16.5" y="3" width="4.5" height="18" rx="1.5"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle class="k" cx="12" cy="12" r="5.8"/><circle cx="12" cy="12" r="2.4"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 3.5h14A2.5 2.5 0 0 1 21.5 6v9.5A2.5 2.5 0 0 1 19 18h-8.5L5 22v-4A2.5 2.5 0 0 1 2.5 15.5V6A2.5 2.5 0 0 1 5 3.5z"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.75V17h8v-2.25A7 7 0 0 0 12 2z"/><rect x="8.5" y="18.5" width="7" height="3.5" rx="1.75"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path class="k" d="M7.8 12.3l2.8 2.8 5.6-5.8"/></symbol>
+  <symbol id="i-blocks" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="8.5" height="8.5" rx="2.4"/><rect x="13" y="2.5" width="8.5" height="8.5" rx="4.25"/><rect x="2.5" y="13" width="8.5" height="8.5" rx="2.4"/><rect x="13" y="13" width="8.5" height="8.5" rx="2.4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path class="k" d="M8.6 8.6l6.8 6.8M15.4 8.6l-6.8 6.8"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M5 2.5h8A2.5 2.5 0 0 1 15.5 5v1.5H11A4.5 4.5 0 0 0 6.5 11v4.5H5A2.5 2.5 0 0 1 2.5 13V5A2.5 2.5 0 0 1 5 2.5z"/><rect x="8.5" y="8.5" width="13" height="13" rx="2.5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M10.6 3h2.8v8H18l-6 6.5L6 11h4.6z"/><rect x="4" y="19" width="16" height="2.8" rx="1.4"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M8 5h11v11h-2.8V9.8L7 19l-2-2 9.2-9.2H8z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21C5.6 16.6 2 13 2 8.7A5.6 5.6 0 0 1 7.6 3c1.8 0 3.4.9 4.4 2.3A5.5 5.5 0 0 1 16.4 3 5.6 5.6 0 0 1 22 8.7C22 13 18.4 16.6 12 21z"/></symbol>
+</svg>

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Dúvida ou conversa
+    url: https://github.com/odouglasaraujo/checklist-design-system-ai/discussions
+    about: Pergunte, conte como usou ou mostre o seu design system.
+  - name: Falha de segurança
+    url: https://github.com/odouglasaraujo/checklist-design-system-ai/security/advisories/new
+    about: Relate em particular, antes de tornar público.

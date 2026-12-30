@@ -1,0 +1,374 @@
+{
+  "proposito": {
+    "sistema": "Atlassian",
+    "titulo": "Sobre o Atlassian Design System",
+    "url": "https://atlassian.design/get-started/about-atlassian-design-system",
+    "olhe": "A abertura diz o que o sistema reúne e quem usa. Note que ela não explicita o resultado de negócio."
+  },
+  "principios": {
+    "sistema": "Nord",
+    "titulo": "Princípios do Nord",
+    "url": "https://nordhealth.design/design/foundations/principles",
+    "olhe": "Veja \"consistência, não uniformidade\": o princípio nomeia o que vence, mas sem caso de escolha."
+  },
+  "limites": {
+    "sistema": "GOV.UK",
+    "titulo": "Componente Select: quando não usar",
+    "url": "https://design-system.service.gov.uk/components/select/",
+    "olhe": "A recusa vem completa: último recurso, motivo baseado em pesquisa e outra saída para a mesma escolha."
+  },
+  "decisoes": {
+    "sistema": "Primer",
+    "titulo": "Índice de decisões (ADR) do Primer React",
+    "url": "https://github.com/primer/react/blob/main/contributor-docs/adrs/README.md",
+    "olhe": "Cada decisão tem número e situação, e as superadas ficam no histórico com aviso de leitura."
+  },
+  "forca": {
+    "sistema": "Spectrum",
+    "titulo": "Especificação de design data da Adobe",
+    "url": "https://github.com/adobe/spectrum-design-data/blob/main/packages/design-data-spec/spec/index.md",
+    "olhe": "Procure o parágrafo que fixa MUST, SHOULD e MAY: o significado é definido uma vez e vale no texto todo."
+  },
+  "vocabulario": {
+    "sistema": "GOV.UK",
+    "titulo": "Guia de estilo de A a Z",
+    "url": "https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide/",
+    "olhe": "Cada verbete fixa o termo a usar. Compare as entradas sobre entrar na conta, como \"sign in or log in\"."
+  },
+  "precedencia": {
+    "sistema": "W3C",
+    "titulo": "Princípios de design do HTML: ordem de prioridade",
+    "url": "https://www.w3.org/TR/html-design-principles/#priority-of-constituencies",
+    "olhe": "A ordem cabe em uma frase: usuários, autores, implementadores, especificadores e, por fim, teoria."
+  },
+  "motivo-junto": {
+    "sistema": "GOV.UK",
+    "titulo": "Componente Select: pesquisa e problemas conhecidos",
+    "url": "https://design-system.service.gov.uk/components/select/",
+    "olhe": "A restrição aparece junto da pesquisa que a sustenta. Falta só a data de revisão da regra."
+  },
+  "formato-tokens": {
+    "sistema": "Primer",
+    "titulo": "Tokens de cor de fundo em JSON",
+    "url": "https://github.com/primer/primitives/blob/main/src/tokens/functional/color/bgColor.json5",
+    "olhe": "Cada token declara valor, tipo e descrição no mesmo bloco, com as variações de tema ao lado."
+  },
+  "camadas": {
+    "sistema": "Fluent 2",
+    "titulo": "Design tokens",
+    "url": "https://fluent2.microsoft.design/design-tokens",
+    "olhe": "Compare as duas camadas: tokens globais guardam o valor bruto e tokens alias dão o contexto de uso."
+  },
+  "descricao-token": {
+    "sistema": "Atlassian",
+    "titulo": "Lista de todos os tokens",
+    "url": "https://atlassian.design/components/tokens/all-tokens",
+    "olhe": "Leia a coluna de descrição: ela diz onde usar e, em alguns casos, com qual token formar par."
+  },
+  "pares": {
+    "sistema": "USWDS",
+    "titulo": "Uso de cor e o número mágico",
+    "url": "https://designsystem.digital.gov/design-tokens/color/overview/",
+    "olhe": "A diferença de grau entre duas cores indica o contraste, e dá para escolher o par sem medir um a um."
+  },
+  "contextos": {
+    "sistema": "Cloudscape",
+    "titulo": "Modos visuais",
+    "url": "https://cloudscape.design/foundation/visual-foundation/visual-modes/",
+    "olhe": "Claro e escuro aparecem como modos do mesmo sistema, ajustados a ambiente e preferência da pessoa."
+  },
+  "escalas": {
+    "sistema": "Carbon",
+    "titulo": "Espaçamento",
+    "url": "https://www.carbondesignsystem.com/building-blocks/foundations/spacing/overview",
+    "olhe": "Veja a escala com nomes de token e a parte que liga distância a relação entre os elementos."
+  },
+  "ciclo-token": {
+    "sistema": "Spectrum",
+    "titulo": "Tokens de cor com substituto declarado",
+    "url": "https://github.com/adobe/spectrum-design-data/blob/main/packages/tokens/src/color-aliases.json",
+    "olhe": "Busque por \"deprecated\": o token antigo traz o nome do substituto no próprio arquivo."
+  },
+  "api": {
+    "sistema": "Cloudscape",
+    "titulo": "API do botão em texto",
+    "url": "https://cloudscape.design/components/button/index.html.json",
+    "olhe": "Cada propriedade traz nome, tipo, valores aceitos e descrição, tudo em um arquivo que o agente lê inteiro."
+  },
+  "quando": {
+    "sistema": "Cloudscape",
+    "titulo": "Mensagens de erro",
+    "url": "https://cloudscape.design/patterns/general/errors/error-messages/",
+    "olhe": "A tabela de critérios separa campo, alerta e flashbar pelo contexto, então a escolha não é pelo nome."
+  },
+  "estados": {
+    "sistema": "Carbon",
+    "titulo": "Campo de texto: diretrizes",
+    "url": "https://www.carbondesignsystem.com/building-blocks/core/components/text-input/guidelines",
+    "olhe": "A tabela de estados diz quando usar cada um e separa desabilitado de somente leitura."
+  },
+  "combinacoes": {
+    "sistema": "Carbon",
+    "titulo": "Botão: diretrizes",
+    "url": "https://www.carbondesignsystem.com/building-blocks/core/components/button/guidelines",
+    "olhe": "Nos grupos de botões, veja as proibições explícitas, como não juntar dois botões de alta ênfase."
+  },
+  "teclado": {
+    "sistema": "WAI-ARIA APG",
+    "titulo": "Padrão de diálogo modal",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
+    "olhe": "Veja tecla por tecla o que acontece com Tab, Shift + Tab e Escape, e para onde vai o foco."
+  },
+  "par-design-codigo": {
+    "sistema": "Primer",
+    "titulo": "Botão ligado do Figma ao código",
+    "url": "https://github.com/primer/react/blob/main/packages/react/src/Button/Button.figma.tsx",
+    "olhe": "O arquivo liga o botão do Figma ao de React e traduz cada variante, como secondary virando default."
+  },
+  "partes": {
+    "sistema": "shadcn/ui",
+    "titulo": "Card e sua composição",
+    "url": "https://ui.shadcn.com/docs/components/base/card",
+    "olhe": "A árvore em Composition mostra quais partes existem e onde cada uma se encaixa dentro do card."
+  },
+  "falta": {
+    "sistema": "GOV.UK Design System",
+    "titulo": "Propor componente ou padrão",
+    "url": "https://design-system.service.gov.uk/community/propose-a-component-or-pattern/",
+    "olhe": "Antes de criar, o caminho pede procurar quem já sugeriu e abrir a proposta com evidência de necessidade."
+  },
+  "tarefas": {
+    "sistema": "GOV.UK Design System",
+    "titulo": "Conferir respostas antes de enviar",
+    "url": "https://design-system.service.gov.uk/patterns/check-answers/",
+    "olhe": "Uma tarefa frequente resolvida por inteiro: a página é organizada pelo que a pessoa precisa fazer."
+  },
+  "trechos": {
+    "sistema": "Cloudscape",
+    "titulo": "Estados vazios",
+    "url": "https://cloudscape.design/patterns/general/empty-states/",
+    "olhe": "Cada exemplo vem com código completo e com a situação em que serve: lista vazia ou filtro sem resultado."
+  },
+  "voz": {
+    "sistema": "Atlassian",
+    "titulo": "Mensagens de erro",
+    "url": "https://atlassian.design/foundations/content/designing-messages/error-messages",
+    "olhe": "Repare nos pares de certo e errado e na orientação de tom, inclusive sobre pedir desculpa no erro."
+  },
+  "certo-errado": {
+    "sistema": "Atlassian",
+    "titulo": "Botão: uso",
+    "url": "https://atlassian.design/components/button/usage",
+    "olhe": "Em botão desabilitado, veja o erro comum, o motivo de ser um problema e a alternativa indicada."
+  },
+  "hierarquia": {
+    "sistema": "Primer",
+    "titulo": "Botão",
+    "url": "https://primer.style/product/components/button/",
+    "olhe": "Nas variantes, há limite claro para o botão primário: nunca mais de um no grupo e raramente na página."
+  },
+  "extremos": {
+    "sistema": "GOV.UK Design System",
+    "titulo": "Pedir nomes",
+    "url": "https://design-system.service.gov.uk/patterns/names/",
+    "olhe": "O campo é pensado para nomes longos e para todos os caracteres que as pessoas reais precisam digitar."
+  },
+  "ia-interface": {
+    "sistema": "Cloudscape",
+    "titulo": "Sinal de confiança da IA",
+    "url": "https://cloudscape.design/ai/refining/confidence-signal/",
+    "olhe": "Os níveis de certeza se baseiam em evidência, e resposta bem confirmada não ganha selo nenhum."
+  },
+  "geracao": {
+    "sistema": "A2UI (Google)",
+    "titulo": "Catálogos de componentes",
+    "url": "https://a2ui.org/concepts/catalogs/",
+    "olhe": "O agente só pede componentes e propriedades do catálogo aprovado, nunca HTML ou script soltos."
+  },
+  "instrucoes": {
+    "sistema": "Carbon",
+    "titulo": "AGENTS.md do repositório",
+    "url": "https://github.com/carbon-design-system/carbon/blob/main/AGENTS.md",
+    "olhe": "Veja como um arquivo curto diz como trabalhar no repositório e aponta onde ler o restante."
+  },
+  "texto-puro": {
+    "sistema": "Cloudscape",
+    "titulo": "Botão em markdown",
+    "url": "https://cloudscape.design/components/button/index.html.md",
+    "olhe": "Repare que a página do botão se lê inteira em texto puro, com link separado para as propriedades."
+  },
+  "indice": {
+    "sistema": "Ant Design",
+    "titulo": "llms.txt, o índice do sistema",
+    "url": "https://ant.design/llms.txt",
+    "olhe": "Veja a lista única que leva à documentação completa e a cada página em markdown."
+  },
+  "sob-demanda": {
+    "sistema": "shadcn/ui",
+    "titulo": "Servidor MCP",
+    "url": "https://ui.shadcn.com/docs/mcp",
+    "olhe": "Note que o agente pode navegar, buscar e instalar componentes um a um, conforme o pedido."
+  },
+  "receitas": {
+    "sistema": "Fluent UI",
+    "titulo": "Instruções para agentes e suas skills",
+    "url": "https://github.com/microsoft/fluentui/blob/master/AGENTS.md",
+    "olhe": "Vá à tabela de skills no fim: cada tarefa repetida tem um comando e um propósito definidos."
+  },
+  "versao-contexto": {
+    "sistema": "Ant Design",
+    "titulo": "CLI com consulta por versão",
+    "url": "https://ant.design/docs/react/cli.md",
+    "olhe": "Observe que a consulta identifica a versão instalada no projeto e responde com base nela."
+  },
+  "por-papel": {
+    "sistema": "Fluent UI",
+    "titulo": "Skill de revisão de mudanças",
+    "url": "https://github.com/microsoft/fluentui/blob/HEAD/.agents/skills/review-pr/SKILL.md",
+    "olhe": "Veja que quem revisa recebe um roteiro próprio, e o que é conferido muda conforme o tipo de mudança."
+  },
+  "lint": {
+    "sistema": "Primer",
+    "titulo": "Configuração de Stylelint do Primer",
+    "url": "https://github.com/primer/stylelint-config/blob/main/README.md",
+    "olhe": "Repare nas regras que cobram variáveis de cor, espaçamento e tipografia no lugar de valores soltos."
+  },
+  "acesso-auto": {
+    "sistema": "GOV.UK Design System",
+    "titulo": "Estratégia de acessibilidade",
+    "url": "https://design-system.service.gov.uk/accessibility/accessibility-strategy/#testing-accessibility-concerns",
+    "olhe": "Veja a combinação de teste automático e manual, com o alerta sobre o limite da automação."
+  },
+  "visual": {
+    "sistema": "Storybook",
+    "titulo": "Testes visuais",
+    "url": "https://storybook.js.org/docs/writing-tests/visual-testing",
+    "olhe": "Note como cada exemplo vira uma captura comparada com a última versão aprovada."
+  },
+  "avaliacoes": {
+    "sistema": "Sanity UI",
+    "titulo": "Como os agentes usam o sistema",
+    "url": "https://www.sanity.io/engineering/design-system-evals",
+    "olhe": "Veja nas tabelas os pedidos repetidos várias vezes, comparando acerto, correções e custo."
+  },
+  "perguntas": {
+    "sistema": "Fluent UI",
+    "titulo": "Teste dos guias de migração",
+    "url": "https://github.com/microsoft/fluentui/blob/HEAD/.github/skills/verify-v8-v9-migration-docs/SKILL.md",
+    "olhe": "O agente recebe só o guia, e um gabarito oculto separa falha do documento de erro do agente."
+  },
+  "regressao": {
+    "sistema": "Sanity UI",
+    "titulo": "Ciclo de teste a cada mudança",
+    "url": "https://www.sanity.io/engineering/design-system-evals#:~:text=The%20docs%20flywheel",
+    "olhe": "Repare que os testes rodam de novo a cada componente, mudança de API ou de documentação."
+  },
+  "dono": {
+    "sistema": "Carbon",
+    "titulo": "Arquivo CODEOWNERS do repositório",
+    "url": "https://github.com/carbon-design-system/carbon/blob/main/.github/CODEOWNERS",
+    "olhe": "Cada caminho tem um time ou pessoa responsável, e ícones, pictogramas e API pública têm revisores próprios."
+  },
+  "permissoes": {
+    "sistema": "GitHub MCP Server",
+    "titulo": "Configuração do servidor e modo somente leitura",
+    "url": "https://github.com/github/github-mcp-server/blob/main/docs/server-configuration.md",
+    "olhe": "O modo somente leitura desliga as ferramentas de escrita, mesmo quando alguém as pede pelo nome."
+  },
+  "dados": {
+    "sistema": "Google",
+    "titulo": "Guia de estilo: domínios e nomes de exemplo",
+    "url": "https://developers.google.com/style/examples",
+    "olhe": "Repare na lista pronta de nomes, e-mails e domínios fictícios. Ela não cobre a busca automática por segredos."
+  },
+  "niveis-autonomia": {
+    "sistema": "Kernel Linux",
+    "titulo": "Regras para assistentes de código com IA",
+    "url": "https://docs.kernel.org/process/coding-assistants.html",
+    "olhe": "Veja o que o agente precisa fazer e o que nunca faz, como assinar a contribuição ou enviar algo sozinho."
+  },
+  "contribuicao": {
+    "sistema": "Ghostty",
+    "titulo": "Política de uso de IA",
+    "url": "https://github.com/ghostty-org/ghostty/blob/main/AI_POLICY.md",
+    "olhe": "Quem contribui declara a ferramenta e o quanto usou, e precisa explicar a mudança sem ajuda da IA."
+  },
+  "origem": {
+    "sistema": "GitHub Copilot",
+    "titulo": "Acompanhar e gerenciar sessões de agente",
+    "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/manage-and-track-agents",
+    "olhe": "Cada commit do agente traz quem pediu como coautor e um link para o registro da sessão."
+  },
+  "instrucao-maliciosa": {
+    "sistema": "OWASP",
+    "titulo": "LLM01: injeção de prompt",
+    "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+    "olhe": "Leia as defesas: separar conteúdo externo, limitar privilégios, pedir aprovação humana e testar ataques."
+  },
+  "volta": {
+    "sistema": "GitHub Copilot",
+    "titulo": "Como parar uma sessão de agente",
+    "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/manage-and-track-agents",
+    "olhe": "Veja como interromper o agente. Os commits já enviados ficam, então desfazer e avisar pedem outro passo."
+  },
+  "primeiro-uso": {
+    "sistema": "GOV.UK",
+    "titulo": "Tutorial do primeiro protótipo",
+    "url": "https://prototype-kit.service.gov.uk/make-first-prototype/start/",
+    "olhe": "Um roteiro com serviço fictício, resultado mostrado antes e tempo previsto de cerca de uma hora."
+  },
+  "mudancas": {
+    "sistema": "Carbon",
+    "titulo": "Guia de migração para a v12",
+    "url": "https://github.com/carbon-design-system/carbon/blob/main/docs/migration/v12.md",
+    "olhe": "O texto é organizado por pacote e mostra o impacto para quem usa, inclusive quando não é preciso agir."
+  },
+  "canal": {
+    "sistema": "Carbon",
+    "titulo": "Modelos de issue do repositório",
+    "url": "https://github.com/carbon-design-system/carbon/tree/main/.github/ISSUE_TEMPLATE",
+    "olhe": "Dúvida, erro e defeito de design entram no mesmo lugar, cada um com formulário próprio. Não há prazo."
+  },
+  "adocao": {
+    "sistema": "Brevo",
+    "titulo": "Como rastrear a adoção do design system",
+    "url": "https://engineering.brevo.com/how-to-track-design-system-adoption/",
+    "olhe": "A medida vem do código: uma rotina mensal lê os repositórios e registra os componentes usados."
+  },
+  "desvio": {
+    "sistema": "Salesforce",
+    "titulo": "Por que componentes são desconectados no Figma",
+    "url": "https://www.salesforce.com/blog/figma-component-health/",
+    "olhe": "Uma auditoria conta os desvios, discute por que acontecem e propõe mudar o componente para evitá-los."
+  },
+  "custo": {
+    "sistema": "Coinbase",
+    "titulo": "Code Connect e custo de tokens",
+    "url": "https://www.figma.com/blog/how-coinbase-used-code-connect-to-shrink-token-costs/",
+    "olhe": "Compare custo e tempo por tarefa com e sem contexto do sistema. É um relato publicado pela Figma."
+  },
+  "migracao": {
+    "sistema": "Airbnb",
+    "titulo": "Migração de testes em escala com LLMs",
+    "url": "https://airbnb.tech/infrastructure/accelerating-large-scale-test-migration-with-llms/",
+    "olhe": "Passos por arquivo, validação e novas tentativas com limite. O que sobrou foi corrigido por pessoas."
+  },
+  "resultado": {
+    "sistema": "Sparkbox com Carbon",
+    "titulo": "Estudo sobre o impacto de um design system",
+    "url": "https://sparkbox.com/foundry/design_system_roi_impact_of_design_systems_business_value_carbon_design_system",
+    "olhe": "O ganho de velocidade vem com método e amostra: oito pessoas e um único formulário."
+  },
+  "comando": {
+    "sistema": "Storybook",
+    "titulo": "Um comando de teste para agentes",
+    "url": "https://storybook.js.org/tutorials/ai-ready-design-systems/universal/en/develop-with-agents/#a-token-efficient-test-command",
+    "olhe": "Uma linha testa comportamento e acessibilidade só do que a mudança afeta, e devolve um resumo curto do que falhou."
+  },
+  "autocorrecao": {
+    "sistema": "Storybook",
+    "titulo": "Ciclo de teste e correção",
+    "url": "https://storybook.js.org/tutorials/ai-ready-design-systems/universal/en/develop-with-agents/#the-self-healing-loop",
+    "olhe": "O agente corrige só os erros da própria mudança. A página não define um limite de tentativas: essa parte é com você."
+  }
+}
