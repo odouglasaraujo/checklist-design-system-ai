@@ -17,8 +17,7 @@
 <p align="center">
   <a href="https://checklist-design-system-ai.vercel.app/"><b>Abrir o checklist</b></a> ·
   <a href="CONTRIBUTING.md">Contribuir</a> ·
-  <a href="https://github.com/odouglasaraujo/checklist-design-system-ai/discussions">Conversar</a> ·
-  <a href="README.en.md">English</a>
+  <a href="https://github.com/odouglasaraujo/checklist-design-system-ai/discussions">Conversar</a>
 </p>
 
 <p align="center">

@@ -19,8 +19,7 @@
     "publicar": "node montar.mjs --publicar",
     "test": "node montar.mjs && node testes/fluxo.mjs",
     "navegador": "playwright install chromium",
-    "links": "node conferir-links.mjs",
-    "imagem": "node montar.mjs && node imagem.mjs"
+    "links": "node conferir-links.mjs"
   },
   "devDependencies": {
     "playwright": "1.65.0"

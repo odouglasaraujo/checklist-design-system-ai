@@ -6,13 +6,11 @@
 !/app/
 !/testes/
 !/CHANGELOG.md
-!/CITATION.cff
 !/CODE_OF_CONDUCT.md
 !/CONTRIBUTING.md
 !/LICENSE
 !/LICENSE-CONTEUDO.md
 !/README.md
-!/README.en.md
 !/SECURITY.md
 !/conferir-links.mjs
 !/config.mjs
@@ -20,11 +18,9 @@
 !/ensino.mjs
 !/exemplos.json
 !/formatos.mjs
-!/imagem.mjs
 !/montar.mjs
 !/package.json
 !/package-lock.json
-!/vercel.json
 
 # Daqui para baixo vale em qualquer pasta, inclusive nas liberadas.
 
