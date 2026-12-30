@@ -1,0 +1,176 @@
+{
+  "$schema": "../../esquema/area.schema.json",
+  "id": "evolucao",
+  "nome": "Evolução",
+  "chamada": "O sistema aprende com o uso",
+  "texto": "Um sistema que ninguém usa está completo e parado. Esta área liga adoção, custo e resultado para decidir o próximo investimento.",
+  "fontes": [
+    "headway",
+    "atlassian",
+    "smashing"
+  ],
+  "aula": "Um design system é um produto, e o cliente dele é o time. Ele melhora quando alguém percebe onde as pessoas desistem, contornam ou pedem ajuda. Com agentes, esse sinal vem mais rápido e em maior volume. O trabalho é transformá-lo em prioridade.",
+  "cena": {
+    "pedido": "Preciso de um seletor de datas.",
+    "semContexto": {
+      "encontra": "Nenhum registro de pedidos parecidos.",
+      "faz": "Cria mais um, o quinto do produto."
+    },
+    "comContexto": {
+      "encontra": "Quatro pedidos iguais no canal e uma saída provisória aprovada.",
+      "faz": "Usa a saída aprovada e soma o caso à fila."
+    }
+  },
+  "licoes": {
+    "base": {
+      "titulo": "Fácil de começar, fácil de avisar",
+      "texto": "O primeiro uso decide se a pessoa volta. Teste o roteiro com quem nunca viu o sistema e observe onde trava. Depois, garanta duas vias: a mudança chega a quem usa, e a dúvida de quem usa chega a quem cuida."
+    },
+    "escala": {
+      "titulo": "Medir o que muda uma decisão",
+      "texto": "Contar componentes publicados mostra esforço. Olhar o que está em uso mostra adoção. O desvio conta ainda mais: quando muita gente foge do sistema no mesmo ponto, provavelmente falta uma peça ou uma explicação ali."
+    },
+    "autonomia": {
+      "titulo": "Mostrar o valor em linguagem de negócio",
+      "texto": "Quem aprova investimento pergunta por prazo, qualidade e risco. Traga o que mudou nesses termos, com o limite da medida junto. Um caso contado com honestidade sustenta mais a conversa que uma porcentagem sem origem."
+    }
+  },
+  "itens": [
+    {
+      "id": "primeiro-uso",
+      "nivel": "base",
+      "conducao": "agente-prepara",
+      "titulo": "Primeira entrega em um dia",
+      "texto": "Uma pessoa nova, com seu agente, sai do zero a uma página dentro do sistema sem pedir ajuda.",
+      "semIsso": "Quem não consegue começar cria por fora.",
+      "pronto": "O roteiro foi testado com alguém que nunca usou o sistema.",
+      "prova": "comece-aqui.md",
+      "exemplo": "O roteiro termina com uma página de ajuda publicada em teste. Duas pessoas de fora do time já fizeram.",
+      "referencia": {
+        "sistema": "GOV.UK",
+        "titulo": "Tutorial do primeiro protótipo",
+        "url": "https://prototype-kit.service.gov.uk/make-first-prototype/start/",
+        "olhe": "Um roteiro com serviço fictício, resultado mostrado antes e tempo previsto de cerca de uma hora."
+      }
+    },
+    {
+      "id": "mudancas",
+      "nivel": "base",
+      "conducao": "agente-executa",
+      "titulo": "Registro de mudanças legível",
+      "texto": "O que mudou, quem é afetado e o que fazer, em texto que pessoa e agente seguem.",
+      "semIsso": "O agente atualiza a versão e deixa o uso antigo no lugar.",
+      "pronto": "Toda versão lista mudanças que quebram, com o passo de correção.",
+      "prova": "CHANGELOG.md",
+      "exemplo": "Cada versão diz o que mudou, quem é afetado e o passo para se ajustar.",
+      "referencia": {
+        "sistema": "Carbon",
+        "titulo": "Guia de migração para a v12",
+        "url": "https://github.com/carbon-design-system/carbon/blob/main/docs/migration/v12.md",
+        "olhe": "O texto é organizado por pacote e mostra o impacto para quem usa, inclusive quando não é preciso agir."
+      }
+    },
+    {
+      "id": "canal",
+      "nivel": "base",
+      "conducao": "pessoa",
+      "titulo": "Canal único de retorno",
+      "texto": "Dúvida, erro e lacuna chegam ao mesmo lugar, venham de pessoa ou de agente.",
+      "semIsso": "A falta de um componente só aparece quando já existem cinco versões dele.",
+      "pronto": "Há um canal com prazo de resposta e classificação por tipo.",
+      "prova": "modelo de pedido",
+      "exemplo": "Um canal só, resposta em dois dias. O agente também abre pedido ali quando não acha uma peça.",
+      "referencia": {
+        "sistema": "Carbon",
+        "titulo": "Modelos de issue do repositório",
+        "url": "https://github.com/carbon-design-system/carbon/tree/main/.github/ISSUE_TEMPLATE",
+        "olhe": "Dúvida, erro e defeito de design entram no mesmo lugar, cada um com formulário próprio. Não há prazo."
+      }
+    },
+    {
+      "id": "adocao",
+      "nivel": "escala",
+      "conducao": "agente-executa",
+      "titulo": "Adoção medida no produto",
+      "texto": "Quanto da interface em uso vem do sistema, por time e por tipo de componente.",
+      "semIsso": "O número de componentes publicados cresce e o produto continua igual.",
+      "pronto": "A medida sai do código em uso e tem histórico.",
+      "prova": "adocao.json",
+      "exemplo": "Medimos no código em uso, por área. Pagamento está quase todo no sistema; busca, menos da metade.",
+      "referencia": {
+        "sistema": "Brevo",
+        "titulo": "Como rastrear a adoção do design system",
+        "url": "https://engineering.brevo.com/how-to-track-design-system-adoption/",
+        "olhe": "A medida vem do código: uma rotina mensal lê os repositórios e registra os componentes usados."
+      }
+    },
+    {
+      "id": "desvio",
+      "nivel": "escala",
+      "conducao": "agente-executa",
+      "titulo": "Desvio com causa",
+      "texto": "Cada fuga do sistema é classificada: falta componente, falta contexto ou foi escolha.",
+      "semIsso": "Toda exceção parece indisciplina, inclusive a que revela uma lacuna.",
+      "pronto": "Os desvios mais frequentes têm causa e decisão registradas.",
+      "prova": "desvios.json",
+      "exemplo": "Classificamos em três: faltou peça, faltou explicação ou foi escolha. Falta de peça que se repete vira prioridade.",
+      "referencia": {
+        "sistema": "Salesforce",
+        "titulo": "Por que componentes são desconectados no Figma",
+        "url": "https://www.salesforce.com/blog/figma-component-health/",
+        "olhe": "Uma auditoria conta os desvios, discute por que acontecem e propõe mudar o componente para evitá-los."
+      }
+    },
+    {
+      "id": "custo",
+      "nivel": "escala",
+      "conducao": "agente-prepara",
+      "titulo": "Custo e retrabalho",
+      "texto": "Tempo, tokens gastos e número de correções até a entrega aprovada.",
+      "semIsso": "A geração parece rápida porque a conta do conserto fica em outro lugar.",
+      "pronto": "O time acompanha correções por entrega e custo por tarefa aprovada.",
+      "prova": "painel de custo",
+      "exemplo": "Contamos as correções até a aprovação e o tempo de revisão, junto com o gasto do modelo.",
+      "referencia": {
+        "sistema": "Coinbase",
+        "titulo": "Code Connect e custo de tokens",
+        "url": "https://www.figma.com/blog/how-coinbase-used-code-connect-to-shrink-token-costs/",
+        "olhe": "Compare custo e tempo por tarefa com e sem contexto do sistema. É um relato publicado pela Figma."
+      }
+    },
+    {
+      "id": "migracao",
+      "nivel": "autonomia",
+      "conducao": "agente-executa",
+      "titulo": "Migração feita por agente",
+      "texto": "Mudanças que quebram vêm com receita executável, teste e entrega em partes pequenas.",
+      "semIsso": "A versão nova existe há um ano e metade do produto usa a antiga.",
+      "pronto": "Uma migração real foi concluída por agente e aprovada por pessoa.",
+      "prova": "migracoes/*",
+      "exemplo": "Um agente troca uma área por vez seguindo a receita. O time da área aprova cada parte.",
+      "referencia": {
+        "sistema": "Airbnb",
+        "titulo": "Migração de testes em escala com LLMs",
+        "url": "https://airbnb.tech/infrastructure/accelerating-large-scale-test-migration-with-llms/",
+        "olhe": "Passos por arquivo, validação e novas tentativas com limite. O que sobrou foi corrigido por pessoas."
+      }
+    },
+    {
+      "id": "resultado",
+      "nivel": "autonomia",
+      "conducao": "pessoa",
+      "titulo": "Ligação com o negócio",
+      "texto": "O que o sistema mudou em prazo, qualidade, acessibilidade ou risco, em linguagem de quem investe.",
+      "semIsso": "Na hora de cortar custo, o sistema parece despesa.",
+      "pronto": "Há um relato por trimestre com resultado, limite da medida e próxima aposta.",
+      "prova": "relato-trimestral.md",
+      "exemplo": "A página de pausa saiu em três dias; a anterior levou duas semanas. É um caso, e o próximo relato traz mais.",
+      "referencia": {
+        "sistema": "Sparkbox com Carbon",
+        "titulo": "Estudo sobre o impacto de um design system",
+        "url": "https://sparkbox.com/foundry/design_system_roi_impact_of_design_systems_business_value_carbon_design_system",
+        "olhe": "O ganho de velocidade vem com método e amostra: oito pessoas e um único formulário."
+      }
+    }
+  ]
+}

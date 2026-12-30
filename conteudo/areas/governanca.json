@@ -1,0 +1,176 @@
+{
+  "$schema": "../../esquema/area.schema.json",
+  "id": "governanca",
+  "nome": "Governança",
+  "chamada": "Autonomia tem dono",
+  "texto": "Dar mais liberdade a um agente é uma decisão de risco. Ela precisa de alguém que responda, de limite escrito e de caminho de volta.",
+  "fontes": [
+    "mcp",
+    "owasp",
+    "bill"
+  ],
+  "aula": "Governança responde a uma pergunta simples: quem decide? Com agentes, ela ganha outra: até onde ele pode ir sozinho? A resposta depende do estrago possível. Corrigir uma vírgula e mudar a cor de todos os produtos pedem cuidados bem diferentes.",
+  "cena": {
+    "pedido": "Atualize a cor de destaque.",
+    "semContexto": {
+      "encontra": "Acesso total e nenhum responsável.",
+      "faz": "Muda todos os produtos de uma vez."
+    },
+    "comContexto": {
+      "encontra": "Token global: o agente propõe, Design aprova.",
+      "faz": "Abre a proposta, mostra o impacto e espera."
+    }
+  },
+  "licoes": {
+    "base": {
+      "titulo": "Quem responde e o que fica de fora",
+      "texto": "Antes de dar acesso, defina três limites: quem responde por cada parte, o que o agente pode só ler e quais dados nunca entram na conversa. Em dado pessoal e exigência legal, a palavra final é da área responsável na sua empresa."
+    },
+    "escala": {
+      "titulo": "Liberdade conforme o impacto",
+      "texto": "Autonomia funciona por degraus: faz sozinho, propõe, nunca faz. O degrau vem do impacto da mudança, e a origem registrada permite entender depois o que aconteceu. Limite de volume também é cuidado, porque revisar cansa mais que gerar."
+    },
+    "autonomia": {
+      "titulo": "Preparado para dar errado",
+      "texto": "Um agente lê textos que outras pessoas escreveram, e alguns podem conter ordens escondidas. O nome disso é injeção de prompt. Trate conteúdo de fora como informação, limite o que ele alcança e ensaie como voltar atrás antes de precisar."
+    }
+  },
+  "itens": [
+    {
+      "id": "dono",
+      "nivel": "base",
+      "conducao": "pessoa",
+      "titulo": "Responsável por cada parte",
+      "texto": "Tokens, componentes, padrões, contexto e avaliações têm uma pessoa ou time que decide.",
+      "semIsso": "O agente abre a mudança e ninguém sabe quem aprova.",
+      "pronto": "Toda parte do sistema tem dono localizável por pessoa e por agente.",
+      "prova": "donos.md",
+      "exemplo": "Fundamentos: Design. Componentes: Front-end. Voz: Conteúdo. Contexto para agentes: Design, com revisão mensal.",
+      "referencia": {
+        "sistema": "Carbon",
+        "titulo": "Arquivo CODEOWNERS do repositório",
+        "url": "https://github.com/carbon-design-system/carbon/blob/main/.github/CODEOWNERS",
+        "olhe": "Cada caminho tem um time ou pessoa responsável, e ícones, pictogramas e API pública têm revisores próprios."
+      }
+    },
+    {
+      "id": "permissoes",
+      "nivel": "base",
+      "conducao": "pessoa",
+      "titulo": "Leitura separada de escrita",
+      "texto": "O agente começa podendo consultar. Alterar, publicar e apagar pedem permissão própria.",
+      "semIsso": "Uma consulta simples tem poder de mudar o sistema.",
+      "pronto": "As ferramentas de leitura e escrita são separadas, e a escrita pede aprovação.",
+      "prova": "permissoes.json",
+      "exemplo": "O agente lê tudo do sistema e propõe mudança em exemplo e texto. Publicar e apagar ficam com pessoas.",
+      "referencia": {
+        "sistema": "GitHub MCP Server",
+        "titulo": "Configuração do servidor e modo somente leitura",
+        "url": "https://github.com/github/github-mcp-server/blob/main/docs/server-configuration.md",
+        "olhe": "O modo somente leitura desliga as ferramentas de escrita, mesmo quando alguém as pede pelo nome."
+      }
+    },
+    {
+      "id": "dados",
+      "nivel": "base",
+      "conducao": "pessoa",
+      "titulo": "Dados fora do contexto",
+      "texto": "Segredo, dado pessoal e informação de cliente não entram em exemplo, instrução ou captura.",
+      "semIsso": "Um dado real vai parar num pedido, num registro ou num modelo externo.",
+      "pronto": "Há regra escrita, dados fictícios nos exemplos e busca automática por segredos.",
+      "prova": "politica-de-dados.md",
+      "exemplo": "Nome, endereço e pagamento de assinante ficam fora. Os exemplos usam pessoas e pedidos inventados.",
+      "referencia": {
+        "sistema": "Google",
+        "titulo": "Guia de estilo: domínios e nomes de exemplo",
+        "url": "https://developers.google.com/style/examples",
+        "olhe": "Repare na lista pronta de nomes, e-mails e domínios fictícios. Ela não cobre a busca automática por segredos."
+      }
+    },
+    {
+      "id": "niveis-autonomia",
+      "nivel": "escala",
+      "conducao": "pessoa",
+      "titulo": "Níveis de autonomia",
+      "texto": "O que o agente faz sozinho, o que propõe e o que nunca faz, conforme o impacto da mudança.",
+      "semIsso": "Corrigir um texto e mudar um token global recebem o mesmo tratamento.",
+      "pronto": "Cada tipo de mudança tem nível de autonomia e aprovador definidos.",
+      "prova": "autonomia.md",
+      "exemplo": "Sozinho: erro de digitação. Propõe: novo exemplo. Nunca: token usado em todo o produto.",
+      "referencia": {
+        "sistema": "Kernel Linux",
+        "titulo": "Regras para assistentes de código com IA",
+        "url": "https://docs.kernel.org/process/coding-assistants.html",
+        "olhe": "Veja o que o agente precisa fazer e o que nunca faz, como assinar a contribuição ou enviar algo sozinho."
+      }
+    },
+    {
+      "id": "contribuicao",
+      "nivel": "escala",
+      "conducao": "pessoa",
+      "titulo": "Contribuição de agentes",
+      "texto": "O que uma proposta feita por agente precisa trazer: motivo, busca feita, testes e impacto.",
+      "semIsso": "O volume de propostas cresce mais rápido que a capacidade de revisar.",
+      "pronto": "Há modelo de proposta e limite de volume por período.",
+      "prova": "contribuir.md",
+      "exemplo": "A proposta traz o problema, o que foi procurado, o antes e depois e quem revisou. Até cinco por semana.",
+      "referencia": {
+        "sistema": "Ghostty",
+        "titulo": "Política de uso de IA",
+        "url": "https://github.com/ghostty-org/ghostty/blob/main/AI_POLICY.md",
+        "olhe": "Quem contribui declara a ferramenta e o quanto usou, e precisa explicar a mudança sem ajuda da IA."
+      }
+    },
+    {
+      "id": "origem",
+      "nivel": "escala",
+      "conducao": "agente-executa",
+      "titulo": "Origem rastreável",
+      "texto": "Dá para saber o que foi feito por agente, com qual instrução, versão do sistema e aprovação.",
+      "semIsso": "O problema aparece e ninguém consegue reconstruir como ele nasceu.",
+      "pronto": "Cada mudança registra autoria, versão do contexto e quem aprovou.",
+      "prova": "registro de mudanças",
+      "exemplo": "Cada mudança registra quem pediu, se houve agente, a versão das regras e quem aprovou.",
+      "referencia": {
+        "sistema": "GitHub Copilot",
+        "titulo": "Acompanhar e gerenciar sessões de agente",
+        "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/manage-and-track-agents",
+        "olhe": "Cada commit do agente traz quem pediu como coautor e um link para o registro da sessão."
+      }
+    },
+    {
+      "id": "instrucao-maliciosa",
+      "nivel": "autonomia",
+      "conducao": "agente-prepara",
+      "titulo": "Defesa contra instrução escondida",
+      "texto": "Texto vindo de site, arquivo ou comentário é tratado como dado. Servidores e receitas externas passam por revisão.",
+      "semIsso": "Um comentário qualquer passa a mandar no agente que mantém o sistema.",
+      "pronto": "As fontes confiáveis estão listadas, e o cenário já foi testado.",
+      "prova": "fontes-confiaveis.json",
+      "exemplo": "O agente obedece a quem pediu e aos arquivos do sistema. Texto de site, comentário ou anexo é informação.",
+      "referencia": {
+        "sistema": "OWASP",
+        "titulo": "LLM01: injeção de prompt",
+        "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+        "olhe": "Leia as defesas: separar conteúdo externo, limitar privilégios, pedir aprovação humana e testar ataques."
+      }
+    },
+    {
+      "id": "volta",
+      "nivel": "autonomia",
+      "conducao": "pessoa",
+      "titulo": "Caminho de volta",
+      "texto": "Como interromper o agente, desfazer a mudança e avisar quem foi afetado.",
+      "semIsso": "A mesma velocidade que ajuda a criar espalha o erro.",
+      "pronto": "A reversão foi ensaiada, e alguém fora do time consegue acionar.",
+      "prova": "reversao.md",
+      "exemplo": "Voltamos para a versão anterior em um passo. O plantão sabe fazer, e ensaiamos a cada semestre.",
+      "referencia": {
+        "sistema": "GitHub Copilot",
+        "titulo": "Como parar uma sessão de agente",
+        "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/manage-and-track-agents",
+        "olhe": "Veja como interromper o agente. Os commits já enviados ficam, então desfazer e avisar pedem outro passo."
+      }
+    }
+  ]
+}

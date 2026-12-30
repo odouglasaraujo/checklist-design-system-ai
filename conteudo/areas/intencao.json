@@ -1,0 +1,176 @@
+{
+  "$schema": "../../esquema/area.schema.json",
+  "id": "intencao",
+  "nome": "Intenção",
+  "chamada": "O motivo antes da regra",
+  "texto": "Uma pessoa pergunta por que a regra existe. O agente segue com o que tem. Esta área registra o que o sistema defende, para quem e o que ele recusa.",
+  "fontes": [
+    "adr",
+    "smashing",
+    "guia"
+  ],
+  "aula": "Intenção é a parte do design system que explica as outras. Ela guarda três coisas que ninguém descobre olhando a tela: o resultado que o negócio espera, a pessoa que usa e o que o time já decidiu recusar. É também a primeira coisa que se perde quando alguém sai da empresa.",
+  "cena": {
+    "pedido": "Melhore a página de cancelamento.",
+    "semContexto": {
+      "encontra": "Botão principal é preto.",
+      "faz": "Destaca \"Manter plano\" e esconde a saída."
+    },
+    "comContexto": {
+      "encontra": "Cancelar fica sempre à vista. Esconder gerava reclamação.",
+      "faz": "Mantém a saída visível e melhora a explicação."
+    }
+  },
+  "licoes": {
+    "base": {
+      "titulo": "Para que o sistema existe",
+      "texto": "Propósito, princípios e recusas são a primeira leitura. O propósito diz qual resultado importa, os princípios desempatam e as recusas marcam a fronteira. Um bom teste: se o princípio serve para qualquer empresa, ele ainda não decide nada na sua."
+    },
+    "escala": {
+      "titulo": "Decisões que o time não repete",
+      "texto": "O registro guarda o que foi escolhido e o que foi descartado, para o time não refazer a mesma conversa. Já o agente precisa da regra que vale hoje. Quando o Storybook entregou a ele o histórico de decisões junto com a lista de erros conhecidos, o trabalho não melhorou. E regra que diz \"deve\" precisa dizer também quem confere."
+    },
+    "autonomia": {
+      "titulo": "Regras que se explicam",
+      "texto": "Quanto mais liberdade o agente tem, mais ele encontra regras que se contradizem. Ele precisa saber qual vence e por que ela existe. Regra com motivo pode ser revista. Regra sem motivo só pode ser obedecida ou ignorada."
+    }
+  },
+  "itens": [
+    {
+      "id": "proposito",
+      "nivel": "base",
+      "conducao": "pessoa",
+      "titulo": "Propósito em uma página",
+      "texto": "O resultado de negócio que o sistema sustenta, os produtos que ele atende e as pessoas que usam esses produtos.",
+      "semIsso": "O agente otimiza para a média da internet, que não conhece o seu negócio.",
+      "pronto": "Existe uma página com objetivo, produtos atendidos e público, lida no início de qualquer tarefa.",
+      "prova": "proposito.md",
+      "exemplo": "O sistema existe para a pessoa escolher o próximo livro em menos de dois minutos. Atende o app, o site e os e-mails. Quem usa lê no ônibus, com uma mão.",
+      "referencia": {
+        "sistema": "Atlassian",
+        "titulo": "Sobre o Atlassian Design System",
+        "url": "https://atlassian.design/get-started/about-atlassian-design-system",
+        "olhe": "A abertura diz o que o sistema reúne e quem usa. Note que ela não explicita o resultado de negócio."
+      }
+    },
+    {
+      "id": "principios",
+      "nivel": "base",
+      "conducao": "pessoa",
+      "titulo": "Princípios que decidem empate",
+      "texto": "Cada princípio diz o que vence quando duas coisas boas competem: clareza ou densidade, velocidade ou segurança.",
+      "semIsso": "\"Simples e elegante\" cabe em qualquer resposta, então não orienta nenhuma.",
+      "pronto": "Cada princípio traz um exemplo real de escolha e o que foi deixado de lado.",
+      "prova": "principios.md",
+      "exemplo": "Clareza vence densidade. Na lista de livros mostramos quatro por vez, mesmo cabendo oito, porque a escolha ficou mais rápida.",
+      "referencia": {
+        "sistema": "Nord",
+        "titulo": "Princípios do Nord",
+        "url": "https://nordhealth.design/design/foundations/principles",
+        "olhe": "Veja \"consistência, não uniformidade\": o princípio nomeia o que vence, mas sem caso de escolha."
+      }
+    },
+    {
+      "id": "limites",
+      "nivel": "base",
+      "conducao": "pessoa",
+      "titulo": "O que o sistema recusa",
+      "texto": "A lista do que está fora: usos proibidos, padrões abandonados e casos em que o time deve criar uma solução local.",
+      "semIsso": "Tudo que não está proibido parece permitido.",
+      "pronto": "Há uma lista de recusas, cada uma com motivo e alternativa.",
+      "prova": "fora-de-escopo.md",
+      "exemplo": "Não fazemos carrossel automático: a pessoa perde o livro que estava lendo. Use lista com rolagem manual.",
+      "referencia": {
+        "sistema": "GOV.UK",
+        "titulo": "Componente Select: quando não usar",
+        "url": "https://design-system.service.gov.uk/components/select/",
+        "olhe": "A recusa vem completa: último recurso, motivo baseado em pesquisa e outra saída para a mesma escolha."
+      }
+    },
+    {
+      "id": "decisoes",
+      "nivel": "escala",
+      "conducao": "agente-prepara",
+      "titulo": "Registro de decisões",
+      "texto": "Contexto, alternativas, escolha e consequência de cada decisão que mudou o sistema.",
+      "semIsso": "O time reabre discussões encerradas, e ninguém lembra por que a outra opção caiu.",
+      "pronto": "As decisões dos últimos seis meses estão registradas, com data, dono e situação. O histórico completo fica fora do contexto padrão do agente.",
+      "prova": "decisoes/*.md",
+      "exemplo": "12 de março: trocamos abas por lista única no perfil. Testamos menu lateral e descartamos, porque escondia a renovação. Quem decidiu: liderança de produto.",
+      "referencia": {
+        "sistema": "Primer",
+        "titulo": "Índice de decisões (ADR) do Primer React",
+        "url": "https://github.com/primer/react/blob/main/contributor-docs/adrs/README.md",
+        "olhe": "Cada decisão tem número e situação, e as superadas ficam no histórico com aviso de leitura."
+      }
+    },
+    {
+      "id": "forca",
+      "nivel": "escala",
+      "conducao": "pessoa",
+      "titulo": "Força de cada regra",
+      "texto": "Deve, não deve, convém e evite têm significado definido. Toda regra usa uma dessas palavras, e a obrigatória diz como será conferida.",
+      "semIsso": "Se toda regra é \"recomendada\", o agente trata todas como opcionais.",
+      "pronto": "As palavras de obrigação estão definidas em um só lugar, e toda regra obrigatória diz se quem confere é máquina ou pessoa.",
+      "prova": "regras.md",
+      "exemplo": "\"Deve\" bloqueia a entrega e diz quem confere: contraste, a máquina; tom do texto, uma pessoa. \"Convém\" pede justificativa para fugir. \"Pode\" é escolha livre.",
+      "referencia": {
+        "sistema": "Spectrum",
+        "titulo": "Especificação de design data da Adobe",
+        "url": "https://github.com/adobe/spectrum-design-data/blob/main/packages/design-data-spec/spec/index.md",
+        "olhe": "Procure o parágrafo que fixa MUST, SHOULD e MAY: o significado é definido uma vez e vale no texto todo."
+      }
+    },
+    {
+      "id": "vocabulario",
+      "nivel": "escala",
+      "conducao": "agente-prepara",
+      "titulo": "Vocabulário único",
+      "texto": "Um nome para cada conceito, igual no design, no código, na documentação e no negócio, com sinônimos mapeados.",
+      "semIsso": "Modal, dialog e popup viram três componentes em vez de um.",
+      "pronto": "Há um glossário com termo oficial, sinônimos aceitos e termos aposentados.",
+      "prova": "glossario.json",
+      "exemplo": "\"Assinatura\" é o plano pago. Não usamos plano, pacote nem membership. \"Caixa\" é o envio do mês.",
+      "referencia": {
+        "sistema": "GOV.UK",
+        "titulo": "Guia de estilo de A a Z",
+        "url": "https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide/",
+        "olhe": "Cada verbete fixa o termo a usar. Compare as entradas sobre entrar na conta, como \"sign in or log in\"."
+      }
+    },
+    {
+      "id": "precedencia",
+      "nivel": "autonomia",
+      "conducao": "pessoa",
+      "titulo": "Quem vence no conflito",
+      "texto": "A ordem entre marca, acessibilidade, plataforma, produto e pedido da pessoa quando duas regras se contradizem.",
+      "semIsso": "O agente escolhe um lado em silêncio, e ninguém descobre que havia conflito.",
+      "pronto": "A ordem está escrita e inclui quando o agente deve parar e perguntar.",
+      "prova": "precedencia.md",
+      "exemplo": "Acessibilidade vence marca, marca vence preferência do time. Se o conflito mexe em preço ou cobrança, pare e pergunte.",
+      "referencia": {
+        "sistema": "W3C",
+        "titulo": "Princípios de design do HTML: ordem de prioridade",
+        "url": "https://www.w3.org/TR/html-design-principles/#priority-of-constituencies",
+        "olhe": "A ordem cabe em uma frase: usuários, autores, implementadores, especificadores e, por fim, teoria."
+      }
+    },
+    {
+      "id": "motivo-junto",
+      "nivel": "autonomia",
+      "conducao": "agente-prepara",
+      "titulo": "Motivo ao lado da regra",
+      "texto": "Cada regra importante traz o motivo em uma linha, a ligação para a decisão que a criou e a condição que a derrubaria.",
+      "semIsso": "Ninguém sabe quais regras ainda valem, e o agente mantém todas para sempre.",
+      "pronto": "As regras obrigatórias têm motivo em uma linha, ligação para a decisão e data de revisão.",
+      "prova": "regras.json · campo motivo",
+      "exemplo": "O botão de cancelar fica sempre visível porque esconder gerava reclamação. Rever se o cancelamento passar a ser por conversa.",
+      "referencia": {
+        "sistema": "GOV.UK",
+        "titulo": "Componente Select: pesquisa e problemas conhecidos",
+        "url": "https://design-system.service.gov.uk/components/select/",
+        "olhe": "A restrição aparece junto da pesquisa que a sustenta. Falta só a data de revisão da regra."
+      }
+    }
+  ]
+}

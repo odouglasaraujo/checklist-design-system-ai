@@ -39,15 +39,42 @@ O checklist fica em 64 itens. Um item novo entra no lugar de outro mais fraco, e
 - Número só com fonte e tamanho da amostra.
 - Nunca inclua senha, dado pessoal, informação de cliente ou material interno de empresa.
 
-## Onde mexer
+## As palavras que usamos
 
-| Para mudar | Arquivo |
-|---|---|
-| Texto ou critério de um item | `conteudo.mjs` |
-| Aula, lição ou exemplo fictício | `ensino.mjs` |
-| Referência real | `exemplos.json` |
-| Cores, fontes e tempos | `app/tokens.css` |
-| Aparência e comportamento | `app/app.css` e `app/app.js` |
+Um nome para cada coisa, no texto e no código.
+
+| Use | Para | Evite |
+|---|---|---|
+| **item** | Cada uma das 64 linhas do checklist | regra, tarefa, ponto |
+| **área** | Um dos 8 grupos de itens | seção, categoria, módulo |
+| **nível** | Base, Escala ou Autonomia | fase, etapa, maturidade |
+| **pronto quando** | O critério que fecha um item | requisito, aceite |
+| **prova** | O arquivo que mostra que está pronto | evidência, link |
+| **referência** | A página pública que mostra um item | exemplo, inspiração |
+| **exemplo** | O caso do Folha, um clube de livros fictício | referência, modelo |
+
+## O que cada contribuição precisa
+
+**Referência nova ou trocada**
+
+1. Página pública, aberta e lida por você.
+2. O campo `referencia` do item em `conteudo/areas/`, com `sistema`, `titulo`, `url` e `olhe`.
+3. Em `olhe`, o que observar na página, inclusive o que falta nela.
+4. `npm run links` sem página perdida.
+
+**Item novo ou reescrito**
+
+1. Uma issue antes, para combinar o motivo e qual item sai.
+2. Todos os campos de [`area.schema.json`](esquema/area.schema.json).
+3. O mesmo `id`, se o item continua sendo o mesmo.
+4. `npm run validar` sem erro.
+
+**Código ou aparência**
+
+1. Cores, fontes e tempos de `app/tokens.css`.
+2. Uso por teclado, nos dois temas e em tela pequena.
+3. Um teste em `testes/fluxo.mjs`, se o comportamento mudou.
+4. Imagem dos dois temas na proposta.
 
 As pastas `site/` e `publicar/` são geradas. Não edite nelas.
 
@@ -79,7 +106,7 @@ Precisa do [Node](https://nodejs.org) 22 ou mais novo.
    npm test
    ```
 
-5. Abra um pull request contando o que mudou e por quê. Se mudou a aparência, inclua uma imagem.
+5. Abra um pull request contando o que mudou e por quê. O título diz o efeito da mudança, como "Troca a referência de Nome por função". Se mudou a aparência, inclua uma imagem.
 
 ## Se você usou IA
 

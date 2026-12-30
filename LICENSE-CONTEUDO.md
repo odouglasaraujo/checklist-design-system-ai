@@ -1,6 +1,6 @@
 # Licença do conteúdo
 
-Os textos do checklist (`conteudo.mjs`, `ensino.mjs`, `exemplos.json` e os arquivos gerados a partir deles) têm licença [Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/legalcode.pt).
+Os textos do checklist (pasta `conteudo/` e os arquivos gerados a partir dela) têm licença [Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/legalcode.pt).
 
 Você pode usar, traduzir, adaptar e publicar, inclusive com fim comercial. Mantenha o crédito, o link para a licença e diga se mudou algo:
 

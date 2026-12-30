@@ -51,6 +51,7 @@
 |---|---|
 | [`checklist.md`](https://checklist-design-system-ai.vercel.app/checklist.md) | Ler todos os itens em markdown |
 | [`checklist.json`](https://checklist-design-system-ai.vercel.app/checklist.json) | Usar os itens em outra ferramenta |
+| [`checklist.schema.json`](https://checklist-design-system-ai.vercel.app/checklist.schema.json) | Entender e validar cada campo do JSON |
 | [`auditoria.md`](https://checklist-design-system-ai.vercel.app/auditoria.md) | Pedir ao agente uma avaliação do seu projeto, só em leitura |
 | [`llms.txt`](https://checklist-design-system-ai.vercel.app/llms.txt) | Mostrar ao agente onde está cada parte |
 
@@ -59,7 +60,7 @@
 ```bash
 git clone https://github.com/odouglasaraujo/checklist-design-system-ai.git
 cd checklist-design-system-ai
-node montar.mjs
+npm run montar
 ```
 
 Depois abra `site/index.html`.
@@ -84,25 +85,26 @@ O conteúdo é escrito uma vez. O mesmo texto vira página para pessoas e arquiv
 
 ```mermaid
 flowchart LR
-  A["conteudo.mjs<br>ensino.mjs<br>exemplos.json"] --> B["montar.mjs"]
+  A["conteudo/"] --> B["scripts/"]
   C["app/"] --> B
-  B --> D["index.html<br>para pessoas"]
-  B --> E["md, json e llms.txt<br>para agentes"]
+  D["esquema/"] -. confere .-> A
+  B --> E["index.html<br>para pessoas"]
+  B --> F["md, json e llms.txt<br>para agentes"]
 ```
 
-| Arquivo | O que tem |
+| Pasta | O que tem |
 |---|---|
-| `conteudo.mjs` | Áreas, níveis e os 64 itens |
-| `ensino.mjs` | Aulas, lições, vocabulário e exemplos fictícios |
-| `exemplos.json` | Referências reais, com link e o que observar |
-| `app/` | Aparência, ícones e comportamento |
-| `config.mjs` | Endereço, autoria, contato e doação |
-| `montar.mjs` | Gera o site e os arquivos de texto |
-| `testes/` | Conteúdo, teclado, contraste, celular e leitura sem JavaScript |
+| [`conteudo/`](conteudo) | Os 64 itens, com um arquivo por área |
+| [`esquema/`](esquema) | O formato de cada arquivo, em JSON Schema |
+| [`app/`](app) | Aparência, ícones e comportamento |
+| [`scripts/`](scripts) | Geração do site e conferência de links |
+| [`testes/`](testes) | Conteúdo, teclado, contraste, celular e leitura sem JavaScript |
+
+Vai mexer com ajuda de um agente? Ele começa pelo [`AGENTS.md`](AGENTS.md).
 
 ## Fazer a sua versão
 
-Pode copiar, traduzir e adaptar, inclusive no trabalho. Troque o autor e o e-mail em `config.mjs`, mantenha o crédito e diga o que mudou. Para hospedar fora do GitHub, rode `node montar.mjs --publicar` e envie o conteúdo da pasta `publicar/`.
+Pode copiar, traduzir e adaptar, inclusive no trabalho. Troque o autor e o e-mail em `config.mjs`, mantenha o crédito e diga o que mudou. Para hospedar fora do GitHub, rode `npm run publicar` e envie o conteúdo da pasta `publicar/`.
 
 ## Limites
 

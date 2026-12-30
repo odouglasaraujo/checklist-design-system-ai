@@ -11,6 +11,6 @@
 ## Conferência
 
 - [ ] Li o [guia de contribuição](../blob/main/CONTRIBUTING.md)
-- [ ] `npm test` passou, ou mudei só texto
+- [ ] `npm test` passou, ou `npm run validar` se mudei só conteúdo
 - [ ] Abri e li cada referência nova
 - [ ] Se usei IA, conferi o resultado

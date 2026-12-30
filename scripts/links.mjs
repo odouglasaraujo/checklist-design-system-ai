@@ -1,11 +1,9 @@
 // Abre cada referência e fonte. Falha quando a página sumiu; avisa quando o site só recusou a visita automática.
-import { readFileSync } from 'node:fs';
-import { areas } from './conteudo.mjs';
+import { areas, itens } from './conteudo.mjs';
 
-const exemplos = JSON.parse(readFileSync(new URL('./exemplos.json', import.meta.url), 'utf8'));
 const onde = new Map();
 const somar = (url, nome) => onde.set(url, [...(onde.get(url) || []), nome]);
-for (const [id, x] of Object.entries(exemplos)) somar(x.url, id);
+for (const x of itens) if (x.referencia) somar(x.referencia.url, x.id);
 for (const a of areas) for (const f of a.fontes) somar(f.url, `fontes de ${a.id}`);
 
 const abrir = async (url) => {

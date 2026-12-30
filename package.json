@@ -1,6 +1,6 @@
 {
   "name": "checklist-design-system-ai",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "private": true,
   "description": "Checklist educativo de design system para pessoas e agentes de IA",
   "homepage": "https://checklist-design-system-ai.vercel.app/",
@@ -15,13 +15,15 @@
     "node": ">=22"
   },
   "scripts": {
-    "montar": "node montar.mjs",
-    "publicar": "node montar.mjs --publicar",
-    "test": "node montar.mjs && node testes/fluxo.mjs",
+    "montar": "node scripts/montar.mjs",
+    "publicar": "node scripts/montar.mjs --publicar",
+    "validar": "node testes/conteudo.mjs",
+    "test": "npm run montar && npm run validar && node testes/fluxo.mjs",
     "navegador": "playwright install chromium",
-    "links": "node conferir-links.mjs"
+    "links": "node scripts/links.mjs"
   },
   "devDependencies": {
+    "ajv": "^8.21.0",
     "playwright": "1.65.0"
   }
 }
