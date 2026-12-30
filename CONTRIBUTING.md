@@ -87,7 +87,7 @@ Pode usar. Diga que usou, confira o resultado e abra cada link antes de enviar. 
 
 ## Depois de enviar
 
-Os testes rodam sozinhos. Toda proposta é lida por uma pessoa, que pode aceitar, pedir ajuste ou recusar com o motivo. Este projeto é mantido no tempo livre, então a resposta pode demorar.
+Rode `npm test` antes de enviar, porque a conferência automática do GitHub pode demorar. Toda proposta é lida por uma pessoa, que pode aceitar, pedir ajuste ou recusar com o motivo. Este projeto é mantido no tempo livre, então a resposta pode demorar.
 
 ## Licença
 

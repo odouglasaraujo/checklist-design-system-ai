@@ -22,7 +22,6 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/odouglasaraujo/checklist-design-system-ai/actions/workflows/publicar.yml"><img src="https://github.com/odouglasaraujo/checklist-design-system-ai/actions/workflows/publicar.yml/badge.svg" alt="Situação dos testes e da publicação"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/código-MIT-111111" alt="Código com licença MIT"></a>
   <a href="LICENSE-CONTEUDO.md"><img src="https://img.shields.io/badge/conteúdo-CC_BY_4.0-111111" alt="Conteúdo com licença CC BY 4.0"></a>
 </p>
